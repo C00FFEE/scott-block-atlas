@@ -1,0 +1,2866 @@
+{
+  "version": "1.0.0",
+  "count": 286,
+  "words": [
+    {
+      "id": "cat",
+      "word": "cat",
+      "zh": "猫",
+      "icon": "🐱",
+      "level": 1,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "dog",
+      "word": "dog",
+      "zh": "狗",
+      "icon": "🐶",
+      "level": 1,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "pig",
+      "word": "pig",
+      "zh": "猪",
+      "icon": "🐷",
+      "level": 1,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "sheep",
+      "word": "sheep",
+      "zh": "绵羊",
+      "icon": "🐑",
+      "level": 1,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "cow",
+      "word": "cow",
+      "zh": "奶牛",
+      "icon": "🐄",
+      "level": 1,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "wolf",
+      "word": "wolf",
+      "zh": "狼",
+      "icon": "🐺",
+      "level": 1,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "bear",
+      "word": "bear",
+      "zh": "熊",
+      "icon": "🐻",
+      "level": 1,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "horse",
+      "word": "horse",
+      "zh": "马",
+      "icon": "🐴",
+      "level": 1,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "fish",
+      "word": "fish",
+      "zh": "鱼",
+      "icon": "🐟",
+      "level": 1,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "bird",
+      "word": "bird",
+      "zh": "小鸟",
+      "icon": "🐦",
+      "level": 1,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "frog",
+      "word": "frog",
+      "zh": "青蛙",
+      "icon": "🐸",
+      "level": 1,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "duck",
+      "word": "duck",
+      "zh": "鸭子",
+      "icon": "🦆",
+      "level": 1,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "wood",
+      "word": "wood",
+      "zh": "木头",
+      "icon": "🪵",
+      "level": 1,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "rock",
+      "word": "rock",
+      "zh": "石头",
+      "icon": "🪨",
+      "level": 1,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "sand",
+      "word": "sand",
+      "zh": "沙子",
+      "icon": "🏖️",
+      "level": 1,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "fire",
+      "word": "fire",
+      "zh": "火",
+      "icon": "🔥",
+      "level": 1,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "boat",
+      "word": "boat",
+      "zh": "小船",
+      "icon": "🚣",
+      "level": 1,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "sword",
+      "word": "sword",
+      "zh": "剑",
+      "icon": "⚔️",
+      "level": 1,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "bow",
+      "word": "bow",
+      "zh": "弓",
+      "icon": "🏹",
+      "level": 1,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "dig",
+      "word": "dig",
+      "zh": "挖",
+      "icon": "⛏️",
+      "level": 1,
+      "category": "interest",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "build",
+      "word": "build",
+      "zh": "建造",
+      "icon": "🧱",
+      "level": 1,
+      "category": "interest",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "apple",
+      "word": "apple",
+      "zh": "苹果",
+      "icon": "🍎",
+      "level": 1,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "water",
+      "word": "water",
+      "zh": "水",
+      "icon": "💧",
+      "level": 1,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "tree",
+      "word": "tree",
+      "zh": "树",
+      "icon": "🌳",
+      "level": 1,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "sun",
+      "word": "sun",
+      "zh": "太阳",
+      "icon": "☀️",
+      "level": 1,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "rain",
+      "word": "rain",
+      "zh": "下雨",
+      "icon": "🌧️",
+      "level": 1,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "snow",
+      "word": "snow",
+      "zh": "雪",
+      "icon": "❄️",
+      "level": 1,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "run",
+      "word": "run",
+      "zh": "跑",
+      "icon": "🏃",
+      "level": 1,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "jump",
+      "word": "jump",
+      "zh": "跳",
+      "icon": "🦘",
+      "level": 1,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "swim",
+      "word": "swim",
+      "zh": "游泳",
+      "icon": "🏊",
+      "level": 1,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "open",
+      "word": "open",
+      "zh": "打开",
+      "icon": "📂",
+      "level": 1,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "find",
+      "word": "find",
+      "zh": "找到",
+      "icon": "🔎",
+      "level": 1,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "help",
+      "word": "help",
+      "zh": "帮助",
+      "icon": "🤝",
+      "level": 1,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "house",
+      "word": "house",
+      "zh": "房子",
+      "icon": "🏠",
+      "level": 1,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "bed",
+      "word": "bed",
+      "zh": "床",
+      "icon": "🛏️",
+      "level": 1,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "door",
+      "word": "door",
+      "zh": "门",
+      "icon": "🚪",
+      "level": 1,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "book",
+      "word": "book",
+      "zh": "书",
+      "icon": "📖",
+      "level": 1,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "milk",
+      "word": "milk",
+      "zh": "牛奶",
+      "icon": "🥛",
+      "level": 1,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "egg",
+      "word": "egg",
+      "zh": "鸡蛋",
+      "icon": "🥚",
+      "level": 1,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "cake",
+      "word": "cake",
+      "zh": "蛋糕",
+      "icon": "🎂",
+      "level": 1,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "farm",
+      "word": "farm",
+      "zh": "农场",
+      "icon": "🚜",
+      "level": 1,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "night",
+      "word": "night",
+      "zh": "夜晚",
+      "icon": "🌙",
+      "level": 1,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "light",
+      "word": "light",
+      "zh": "光 / 灯",
+      "icon": "💡",
+      "level": 1,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "happy",
+      "word": "happy",
+      "zh": "开心",
+      "icon": "😄",
+      "level": 1,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "fast",
+      "word": "fast",
+      "zh": "快",
+      "icon": "⚡",
+      "level": 1,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "big",
+      "word": "big",
+      "zh": "大的",
+      "icon": "🐘",
+      "level": 1,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "music",
+      "word": "music",
+      "zh": "音乐",
+      "icon": "🎵",
+      "level": 1,
+      "category": "interest",
+      "topic": "music",
+      "pack": "core_v1"
+    },
+    {
+      "id": "song",
+      "word": "song",
+      "zh": "歌曲",
+      "icon": "🎶",
+      "level": 1,
+      "category": "interest",
+      "topic": "music",
+      "pack": "core_v1"
+    },
+    {
+      "id": "chicken",
+      "word": "chicken",
+      "zh": "鸡",
+      "icon": "🐔",
+      "level": 2,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "rabbit",
+      "word": "rabbit",
+      "zh": "兔子",
+      "icon": "🐰",
+      "level": 2,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "turtle",
+      "word": "turtle",
+      "zh": "乌龟",
+      "icon": "🐢",
+      "level": 2,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "spider",
+      "word": "spider",
+      "zh": "蜘蛛",
+      "icon": "🕷️",
+      "level": 2,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "fox",
+      "word": "fox",
+      "zh": "狐狸",
+      "icon": "🦊",
+      "level": 2,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "owl",
+      "word": "owl",
+      "zh": "猫头鹰",
+      "icon": "🦉",
+      "level": 2,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "bee",
+      "word": "bee",
+      "zh": "蜜蜂",
+      "icon": "🐝",
+      "level": 2,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "whale",
+      "word": "whale",
+      "zh": "鲸鱼",
+      "icon": "🐋",
+      "level": 2,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "shark",
+      "word": "shark",
+      "zh": "鲨鱼",
+      "icon": "🦈",
+      "level": 2,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "panda",
+      "word": "panda",
+      "zh": "熊猫",
+      "icon": "🐼",
+      "level": 2,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "iron",
+      "word": "iron",
+      "zh": "铁",
+      "icon": "⚙️",
+      "level": 2,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "gold",
+      "word": "gold",
+      "zh": "黄金",
+      "icon": "🥇",
+      "level": 2,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "chest",
+      "word": "chest",
+      "zh": "宝箱",
+      "icon": "🧰",
+      "level": 2,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "torch",
+      "word": "torch",
+      "zh": "火把",
+      "icon": "🔦",
+      "level": 2,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "bucket",
+      "word": "bucket",
+      "zh": "水桶",
+      "icon": "🪣",
+      "level": 2,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "ladder",
+      "word": "ladder",
+      "zh": "梯子",
+      "icon": "🪜",
+      "level": 2,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "shield",
+      "word": "shield",
+      "zh": "盾牌",
+      "icon": "🛡️",
+      "level": 2,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "arrow",
+      "word": "arrow",
+      "zh": "箭",
+      "icon": "🏹",
+      "level": 2,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "cave",
+      "word": "cave",
+      "zh": "洞穴",
+      "icon": "🕳️",
+      "level": 2,
+      "category": "interest",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "craft",
+      "word": "craft",
+      "zh": "合成 / 制作",
+      "icon": "🔨",
+      "level": 2,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "mine",
+      "word": "mine",
+      "zh": "采矿",
+      "icon": "⛏️",
+      "level": 2,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "skeleton",
+      "word": "skeleton",
+      "zh": "骷髅",
+      "icon": "💀",
+      "level": 2,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "monster",
+      "word": "monster",
+      "zh": "怪物",
+      "icon": "👾",
+      "level": 2,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "violin",
+      "word": "violin",
+      "zh": "小提琴",
+      "icon": "🎻",
+      "level": 2,
+      "category": "interest",
+      "topic": "music",
+      "pack": "core_v1"
+    },
+    {
+      "id": "river",
+      "word": "river",
+      "zh": "河流",
+      "icon": "🏞️",
+      "level": 2,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "mountain",
+      "word": "mountain",
+      "zh": "高山",
+      "icon": "⛰️",
+      "level": 2,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "forest",
+      "word": "forest",
+      "zh": "森林",
+      "icon": "🌲",
+      "level": 2,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "island",
+      "word": "island",
+      "zh": "岛屿",
+      "icon": "🏝️",
+      "level": 2,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "bridge",
+      "word": "bridge",
+      "zh": "桥",
+      "icon": "🌉",
+      "level": 2,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "village",
+      "word": "village",
+      "zh": "村庄",
+      "icon": "🏘️",
+      "level": 2,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "map",
+      "word": "map",
+      "zh": "地图",
+      "icon": "🗺️",
+      "level": 2,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "honey",
+      "word": "honey",
+      "zh": "蜂蜜",
+      "icon": "🍯",
+      "level": 2,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "climb",
+      "word": "climb",
+      "zh": "攀爬",
+      "icon": "🧗",
+      "level": 2,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "hide",
+      "word": "hide",
+      "zh": "躲藏",
+      "icon": "🙈",
+      "level": 2,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "chase",
+      "word": "chase",
+      "zh": "追赶",
+      "icon": "💨",
+      "level": 2,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "catch",
+      "word": "catch",
+      "zh": "抓住",
+      "icon": "🧤",
+      "level": 2,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "carry",
+      "word": "carry",
+      "zh": "搬运",
+      "icon": "📦",
+      "level": 2,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "break",
+      "word": "break",
+      "zh": "打破",
+      "icon": "💥",
+      "level": 2,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "drop",
+      "word": "drop",
+      "zh": "掉落 / 扔下",
+      "icon": "⬇️",
+      "level": 2,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "push",
+      "word": "push",
+      "zh": "推",
+      "icon": "👐",
+      "level": 2,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "pull",
+      "word": "pull",
+      "zh": "拉",
+      "icon": "🪢",
+      "level": 2,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "dark",
+      "word": "dark",
+      "zh": "黑暗的",
+      "icon": "🌑",
+      "level": 2,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "bright",
+      "word": "bright",
+      "zh": "明亮的",
+      "icon": "✨",
+      "level": 2,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "heavy",
+      "word": "heavy",
+      "zh": "沉重的",
+      "icon": "🏋️",
+      "level": 2,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "empty",
+      "word": "empty",
+      "zh": "空的",
+      "icon": "🫙",
+      "level": 2,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "hungry",
+      "word": "hungry",
+      "zh": "饥饿的",
+      "icon": "🍖",
+      "level": 2,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "tired",
+      "word": "tired",
+      "zh": "累的",
+      "icon": "😴",
+      "level": 2,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "secret",
+      "word": "secret",
+      "zh": "秘密",
+      "icon": "🤫",
+      "level": 2,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "giant",
+      "word": "giant",
+      "zh": "巨大的 / 巨人",
+      "icon": "🗿",
+      "level": 2,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "hero",
+      "word": "hero",
+      "zh": "英雄",
+      "icon": "🦸",
+      "level": 2,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "diamond",
+      "word": "diamond",
+      "zh": "钻石",
+      "icon": "💎",
+      "level": 3,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "emerald",
+      "word": "emerald",
+      "zh": "绿宝石",
+      "icon": "🟢",
+      "level": 3,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "armor",
+      "word": "armor",
+      "zh": "盔甲",
+      "icon": "🦺",
+      "level": 3,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "furnace",
+      "word": "furnace",
+      "zh": "熔炉",
+      "icon": "🔥",
+      "level": 3,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "potion",
+      "word": "potion",
+      "zh": "药水",
+      "icon": "🧪",
+      "level": 3,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "compass",
+      "word": "compass",
+      "zh": "指南针",
+      "icon": "🧭",
+      "level": 3,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "lantern",
+      "word": "lantern",
+      "zh": "灯笼",
+      "icon": "🏮",
+      "level": 3,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "treasure",
+      "word": "treasure",
+      "zh": "宝藏",
+      "icon": "👑",
+      "level": 3,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "dolphin",
+      "word": "dolphin",
+      "zh": "海豚",
+      "icon": "🐬",
+      "level": 3,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "penguin",
+      "word": "penguin",
+      "zh": "企鹅",
+      "icon": "🐧",
+      "level": 3,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "octopus",
+      "word": "octopus",
+      "zh": "章鱼",
+      "icon": "🐙",
+      "level": 3,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "parrot",
+      "word": "parrot",
+      "zh": "鹦鹉",
+      "icon": "🦜",
+      "level": 3,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "cheetah",
+      "word": "cheetah",
+      "zh": "猎豹",
+      "icon": "🐆",
+      "level": 3,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "kangaroo",
+      "word": "kangaroo",
+      "zh": "袋鼠",
+      "icon": "🦘",
+      "level": 3,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "melody",
+      "word": "melody",
+      "zh": "旋律",
+      "icon": "🎼",
+      "level": 3,
+      "category": "interest",
+      "topic": "music",
+      "pack": "core_v1"
+    },
+    {
+      "id": "rhythm",
+      "word": "rhythm",
+      "zh": "节奏",
+      "icon": "🥁",
+      "level": 3,
+      "category": "interest",
+      "topic": "music",
+      "pack": "core_v1"
+    },
+    {
+      "id": "cactus",
+      "word": "cactus",
+      "zh": "仙人掌",
+      "icon": "🌵",
+      "level": 3,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "jungle",
+      "word": "jungle",
+      "zh": "丛林",
+      "icon": "🌴",
+      "level": 3,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "desert",
+      "word": "desert",
+      "zh": "沙漠",
+      "icon": "🏜️",
+      "level": 3,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "swamp",
+      "word": "swamp",
+      "zh": "沼泽",
+      "icon": "🪷",
+      "level": 3,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "ocean",
+      "word": "ocean",
+      "zh": "海洋",
+      "icon": "🌊",
+      "level": 3,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "volcano",
+      "word": "volcano",
+      "zh": "火山",
+      "icon": "🌋",
+      "level": 3,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "glacier",
+      "word": "glacier",
+      "zh": "冰川",
+      "icon": "🧊",
+      "level": 3,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "shadow",
+      "word": "shadow",
+      "zh": "影子",
+      "icon": "👤",
+      "level": 3,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "echo",
+      "word": "echo",
+      "zh": "回声",
+      "icon": "🗣️",
+      "level": 3,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "whisper",
+      "word": "whisper",
+      "zh": "低声说",
+      "icon": "🤫",
+      "level": 3,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "vanish",
+      "word": "vanish",
+      "zh": "消失",
+      "icon": "💨",
+      "level": 3,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "survive",
+      "word": "survive",
+      "zh": "生存 / 活下来",
+      "icon": "⛺",
+      "level": 3,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "explore",
+      "word": "explore",
+      "zh": "探索",
+      "icon": "🔭",
+      "level": 3,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "escape",
+      "word": "escape",
+      "zh": "逃脱",
+      "icon": "🏃",
+      "level": 3,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "defend",
+      "word": "defend",
+      "zh": "防御 / 保护",
+      "icon": "🛡️",
+      "level": 3,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "attack",
+      "word": "attack",
+      "zh": "攻击",
+      "icon": "⚔️",
+      "level": 3,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "gather",
+      "word": "gather",
+      "zh": "收集 / 聚集",
+      "icon": "🧺",
+      "level": 3,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "repair",
+      "word": "repair",
+      "zh": "修理",
+      "icon": "🔧",
+      "level": 3,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "trade",
+      "word": "trade",
+      "zh": "交易",
+      "icon": "🤝",
+      "level": 3,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "freeze",
+      "word": "freeze",
+      "zh": "结冰 / 冻住",
+      "icon": "🥶",
+      "level": 3,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "melt",
+      "word": "melt",
+      "zh": "融化",
+      "icon": "🫠",
+      "level": 3,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "glow",
+      "word": "glow",
+      "zh": "发光",
+      "icon": "🌟",
+      "level": 3,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "float",
+      "word": "float",
+      "zh": "漂浮",
+      "icon": "🎈",
+      "level": 3,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "sink",
+      "word": "sink",
+      "zh": "下沉",
+      "icon": "⚓",
+      "level": 3,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "ancient",
+      "word": "ancient",
+      "zh": "古老的",
+      "icon": "🏛️",
+      "level": 3,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "rare",
+      "word": "rare",
+      "zh": "稀有的",
+      "icon": "💠",
+      "level": 3,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "clever",
+      "word": "clever",
+      "zh": "聪明的",
+      "icon": "🧠",
+      "level": 3,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "brave",
+      "word": "brave",
+      "zh": "勇敢的",
+      "icon": "🦁",
+      "level": 3,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "gentle",
+      "word": "gentle",
+      "zh": "温柔的",
+      "icon": "🕊️",
+      "level": 3,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "dangerous",
+      "word": "dangerous",
+      "zh": "危险的",
+      "icon": "⚠️",
+      "level": 3,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "strange",
+      "word": "strange",
+      "zh": "奇怪的",
+      "icon": "❓",
+      "level": 3,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "suddenly",
+      "word": "suddenly",
+      "zh": "突然",
+      "icon": "⚡",
+      "level": 3,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "actually",
+      "word": "actually",
+      "zh": "其实 / 实际上",
+      "icon": "💬",
+      "level": 3,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "maybe",
+      "word": "maybe",
+      "zh": "也许",
+      "icon": "🤔",
+      "level": 3,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "obsidian",
+      "word": "obsidian",
+      "zh": "黑曜石",
+      "icon": "🟪",
+      "level": 4,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "portal",
+      "word": "portal",
+      "zh": "传送门",
+      "icon": "🌀",
+      "level": 4,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "beacon",
+      "word": "beacon",
+      "zh": "信标",
+      "icon": "🗼",
+      "level": 4,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "anvil",
+      "word": "anvil",
+      "zh": "铁砧",
+      "icon": "⚒️",
+      "level": 4,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "villager",
+      "word": "villager",
+      "zh": "村民",
+      "icon": "🧑‍🌾",
+      "level": 4,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "zombie",
+      "word": "zombie",
+      "zh": "僵尸",
+      "icon": "🧟",
+      "level": 4,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "dungeon",
+      "word": "dungeon",
+      "zh": "地牢",
+      "icon": "🗝️",
+      "level": 4,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "fortress",
+      "word": "fortress",
+      "zh": "要塞 / 堡垒",
+      "icon": "🏰",
+      "level": 4,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "biome",
+      "word": "biome",
+      "zh": "生物群系",
+      "icon": "🌍",
+      "level": 4,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "teleport",
+      "word": "teleport",
+      "zh": "瞬移 / 传送",
+      "icon": "✨",
+      "level": 4,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "enchant",
+      "word": "enchant",
+      "zh": "附魔",
+      "icon": "🪄",
+      "level": 4,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "respawn",
+      "word": "respawn",
+      "zh": "重生",
+      "icon": "🔄",
+      "level": 4,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "smelt",
+      "word": "smelt",
+      "zh": "熔炼",
+      "icon": "🔥",
+      "level": 4,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "summon",
+      "word": "summon",
+      "zh": "召唤",
+      "icon": "🎴",
+      "level": 4,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "predator",
+      "word": "predator",
+      "zh": "捕食者",
+      "icon": "🦅",
+      "level": 4,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "habitat",
+      "word": "habitat",
+      "zh": "栖息地",
+      "icon": "🌿",
+      "level": 4,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "migrate",
+      "word": "migrate",
+      "zh": "迁徙",
+      "icon": "🦢",
+      "level": 4,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "camouflage",
+      "word": "camouflage",
+      "zh": "伪装色 / 迷彩",
+      "icon": "🦎",
+      "level": 4,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "symphony",
+      "word": "symphony",
+      "zh": "交响乐",
+      "icon": "🎻",
+      "level": 4,
+      "category": "interest",
+      "topic": "music",
+      "pack": "core_v1"
+    },
+    {
+      "id": "orchestra",
+      "word": "orchestra",
+      "zh": "管弦乐团",
+      "icon": "🎺",
+      "level": 4,
+      "category": "interest",
+      "topic": "music",
+      "pack": "core_v1"
+    },
+    {
+      "id": "horizon",
+      "word": "horizon",
+      "zh": "地平线",
+      "icon": "🌅",
+      "level": 4,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "avalanche",
+      "word": "avalanche",
+      "zh": "雪崩",
+      "icon": "🏔️",
+      "level": 4,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "tornado",
+      "word": "tornado",
+      "zh": "龙卷风",
+      "icon": "🌪️",
+      "level": 4,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "gravity",
+      "word": "gravity",
+      "zh": "重力",
+      "icon": "🍎",
+      "level": 4,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "magnet",
+      "word": "magnet",
+      "zh": "磁铁",
+      "icon": "🧲",
+      "level": 4,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "crystal",
+      "word": "crystal",
+      "zh": "水晶",
+      "icon": "🔮",
+      "level": 4,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "fossil",
+      "word": "fossil",
+      "zh": "化石",
+      "icon": "🦴",
+      "level": 4,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "ambush",
+      "word": "ambush",
+      "zh": "埋伏 / 伏击",
+      "icon": "🥷",
+      "level": 4,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "disguise",
+      "word": "disguise",
+      "zh": "伪装 / 装扮",
+      "icon": "🎭",
+      "level": 4,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "harvest",
+      "word": "harvest",
+      "zh": "收获",
+      "icon": "🌾",
+      "level": 4,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "sprint",
+      "word": "sprint",
+      "zh": "冲刺",
+      "icon": "💨",
+      "level": 4,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "crouch",
+      "word": "crouch",
+      "zh": "蹲下 / 潜行",
+      "icon": "🧎",
+      "level": 4,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "sneak",
+      "word": "sneak",
+      "zh": "偷偷溜过去",
+      "icon": "👣",
+      "level": 4,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "upgrade",
+      "word": "upgrade",
+      "zh": "升级",
+      "icon": "⬆️",
+      "level": 4,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "distract",
+      "word": "distract",
+      "zh": "分散注意力",
+      "icon": "🎯",
+      "level": 4,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "trap",
+      "word": "trap",
+      "zh": "陷阱",
+      "icon": "🪤",
+      "level": 4,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "fragile",
+      "word": "fragile",
+      "zh": "易碎的",
+      "icon": "🫧",
+      "level": 4,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "hollow",
+      "word": "hollow",
+      "zh": "空心的",
+      "icon": "🪵",
+      "level": 4,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "steep",
+      "word": "steep",
+      "zh": "陡峭的",
+      "icon": "🧗",
+      "level": 4,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "slippery",
+      "word": "slippery",
+      "zh": "滑溜溜的",
+      "icon": "🧊",
+      "level": 4,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "invisible",
+      "word": "invisible",
+      "zh": "隐形的",
+      "icon": "👻",
+      "level": 4,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "hostile",
+      "word": "hostile",
+      "zh": "敌对的",
+      "icon": "😠",
+      "level": 4,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "peaceful",
+      "word": "peaceful",
+      "zh": "和平的 / 宁静的",
+      "icon": "🕊️",
+      "level": 4,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "legendary",
+      "word": "legendary",
+      "zh": "传奇的",
+      "icon": "🏆",
+      "level": 4,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "fierce",
+      "word": "fierce",
+      "zh": "凶猛的",
+      "icon": "🐯",
+      "level": 4,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "curious",
+      "word": "curious",
+      "zh": "好奇的",
+      "icon": "🧐",
+      "level": 4,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "cautious",
+      "word": "cautious",
+      "zh": "谨慎的",
+      "icon": "👀",
+      "level": 4,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "exhausted",
+      "word": "exhausted",
+      "zh": "筋疲力尽的",
+      "icon": "😮‍💨",
+      "level": 4,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "mysterious",
+      "word": "mysterious",
+      "zh": "神秘的",
+      "icon": "🌌",
+      "level": 4,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "temporary",
+      "word": "temporary",
+      "zh": "临时的",
+      "icon": "⏳",
+      "level": 4,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "strategy",
+      "word": "strategy",
+      "zh": "策略 / 战术",
+      "icon": "♟️",
+      "level": 5,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "obstacle",
+      "word": "obstacle",
+      "zh": "障碍物",
+      "icon": "🚧",
+      "level": 5,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "labyrinth",
+      "word": "labyrinth",
+      "zh": "迷宫",
+      "icon": "🌀",
+      "level": 5,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "expedition",
+      "word": "expedition",
+      "zh": "探险队 / 远征",
+      "icon": "🧭",
+      "level": 5,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "sanctuary",
+      "word": "sanctuary",
+      "zh": "庇护所 / 保护区",
+      "icon": "🏕️",
+      "level": 5,
+      "category": "interest",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "civilization",
+      "word": "civilization",
+      "zh": "文明",
+      "icon": "🏛️",
+      "level": 5,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "ecosystem",
+      "word": "ecosystem",
+      "zh": "生态系统",
+      "icon": "🌱",
+      "level": 5,
+      "category": "interest",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "nocturnal",
+      "word": "nocturnal",
+      "zh": "夜行性的",
+      "icon": "🦇",
+      "level": 5,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "venomous",
+      "word": "venomous",
+      "zh": "有毒的（毒液）",
+      "icon": "🐍",
+      "level": 5,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "amphibious",
+      "word": "amphibious",
+      "zh": "两栖的",
+      "icon": "🐸",
+      "level": 5,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "instinct",
+      "word": "instinct",
+      "zh": "本能",
+      "icon": "🐺",
+      "level": 5,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "mimic",
+      "word": "mimic",
+      "zh": "模仿",
+      "icon": "🦜",
+      "level": 5,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "devour",
+      "word": "devour",
+      "zh": "吞食",
+      "icon": "🦈",
+      "level": 5,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "illuminate",
+      "word": "illuminate",
+      "zh": "照亮",
+      "icon": "💡",
+      "level": 5,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "shatter",
+      "word": "shatter",
+      "zh": "粉碎",
+      "icon": "💥",
+      "level": 5,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "levitate",
+      "word": "levitate",
+      "zh": "悬浮",
+      "icon": "🪶",
+      "level": 5,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "fortify",
+      "word": "fortify",
+      "zh": "加固 / 筑防",
+      "icon": "🧱",
+      "level": 5,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "sabotage",
+      "word": "sabotage",
+      "zh": "暗中破坏",
+      "icon": "💣",
+      "level": 5,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "replenish",
+      "word": "replenish",
+      "zh": "补充 / 补满",
+      "icon": "🔋",
+      "level": 5,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "excavate",
+      "word": "excavate",
+      "zh": "挖掘 / 发掘",
+      "icon": "⛏️",
+      "level": 5,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "mechanism",
+      "word": "mechanism",
+      "zh": "机关 / 机械装置",
+      "icon": "⚙️",
+      "level": 5,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "contraption",
+      "word": "contraption",
+      "zh": "奇妙装置",
+      "icon": "🛠️",
+      "level": 5,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "blueprint",
+      "word": "blueprint",
+      "zh": "蓝图 / 设计图",
+      "icon": "📐",
+      "level": 5,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "trajectory",
+      "word": "trajectory",
+      "zh": "轨迹 / 弹道",
+      "icon": "🏹",
+      "level": 5,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "harmony",
+      "word": "harmony",
+      "zh": "和声 / 和谐",
+      "icon": "🎶",
+      "level": 5,
+      "category": "interest",
+      "topic": "music",
+      "pack": "core_v1"
+    },
+    {
+      "id": "tempo",
+      "word": "tempo",
+      "zh": "拍速 / 节拍速度",
+      "icon": "⏱️",
+      "level": 5,
+      "category": "interest",
+      "topic": "music",
+      "pack": "core_v1"
+    },
+    {
+      "id": "acoustic",
+      "word": "acoustic",
+      "zh": "原声的 / 声学的",
+      "icon": "🎻",
+      "level": 5,
+      "category": "interest",
+      "topic": "music",
+      "pack": "core_v1"
+    },
+    {
+      "id": "resonance",
+      "word": "resonance",
+      "zh": "共鸣",
+      "icon": "🔔",
+      "level": 5,
+      "category": "interest",
+      "topic": "music",
+      "pack": "core_v1"
+    },
+    {
+      "id": "colossal",
+      "word": "colossal",
+      "zh": "极其庞大的",
+      "icon": "🦕",
+      "level": 5,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "miniature",
+      "word": "miniature",
+      "zh": "微型的",
+      "icon": "🔍",
+      "level": 5,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "translucent",
+      "word": "translucent",
+      "zh": "半透明的",
+      "icon": "🫧",
+      "level": 5,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "indestructible",
+      "word": "indestructible",
+      "zh": "坚不可摧的",
+      "icon": "🛡️",
+      "level": 5,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "relentless",
+      "word": "relentless",
+      "zh": "坚持不懈的",
+      "icon": "🔥",
+      "level": 5,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "suspicious",
+      "word": "suspicious",
+      "zh": "可疑的 / 怀疑的",
+      "icon": "🕵️",
+      "level": 5,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "triumphant",
+      "word": "triumphant",
+      "zh": "凯旋的 / 胜利的",
+      "icon": "🏅",
+      "level": 5,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "bizarre",
+      "word": "bizarre",
+      "zh": "离奇古怪的",
+      "icon": "👾",
+      "level": 5,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "chaotic",
+      "word": "chaotic",
+      "zh": "混乱的",
+      "icon": "🌪️",
+      "level": 5,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "ultimate",
+      "word": "ultimate",
+      "zh": "终极的",
+      "icon": "⭐",
+      "level": 5,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "permanent",
+      "word": "permanent",
+      "zh": "永久的",
+      "icon": "♾️",
+      "level": 5,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "neutralize",
+      "word": "neutralize",
+      "zh": "中和 / 化解",
+      "icon": "🧪",
+      "level": 5,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "ricochet",
+      "word": "ricochet",
+      "zh": "跳弹 / 反弹",
+      "icon": "↩️",
+      "level": 5,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "endurance",
+      "word": "endurance",
+      "zh": "耐力",
+      "icon": "🏃",
+      "level": 5,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "territory",
+      "word": "territory",
+      "zh": "领地",
+      "icon": "🚩",
+      "level": 5,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "illusion",
+      "word": "illusion",
+      "zh": "幻觉 / 假象",
+      "icon": "🪞",
+      "level": 5,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "agile",
+      "word": "agile",
+      "zh": "敏捷的",
+      "icon": "🐆",
+      "level": 5,
+      "category": "core",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "hibernate",
+      "word": "hibernate",
+      "zh": "冬眠",
+      "icon": "🐻",
+      "level": 5,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "catastrophe",
+      "word": "catastrophe",
+      "zh": "大灾难",
+      "icon": "☄️",
+      "level": 6,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "phenomenon",
+      "word": "phenomenon",
+      "zh": "自然现象 / 奇观",
+      "icon": "🌌",
+      "level": 6,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "metamorphosis",
+      "word": "metamorphosis",
+      "zh": "蜕变 / 变态发育",
+      "icon": "🦋",
+      "level": 6,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "bioluminescent",
+      "word": "bioluminescent",
+      "zh": "生物发光的",
+      "icon": "🪼",
+      "level": 6,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "subterranean",
+      "word": "subterranean",
+      "zh": "地下的",
+      "icon": "🕳️",
+      "level": 6,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "archipelago",
+      "word": "archipelago",
+      "zh": "群岛",
+      "icon": "🏝️",
+      "level": 6,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "equilibrium",
+      "word": "equilibrium",
+      "zh": "平衡状态",
+      "icon": "⚖️",
+      "level": 6,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "momentum",
+      "word": "momentum",
+      "zh": "动量 / 冲劲",
+      "icon": "🚀",
+      "level": 6,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "velocity",
+      "word": "velocity",
+      "zh": "速度 / 速率",
+      "icon": "💨",
+      "level": 6,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "friction",
+      "word": "friction",
+      "zh": "摩擦力",
+      "icon": "🔥",
+      "level": 6,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "perimeter",
+      "word": "perimeter",
+      "zh": "周长 / 边界",
+      "icon": "📏",
+      "level": 6,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "altitude",
+      "word": "altitude",
+      "zh": "海拔高度",
+      "icon": "🏔️",
+      "level": 6,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "silhouette",
+      "word": "silhouette",
+      "zh": "剪影 / 轮廓",
+      "icon": "👤",
+      "level": 6,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "formidable",
+      "word": "formidable",
+      "zh": "令人敬畏的 / 强大的",
+      "icon": "🐉",
+      "level": 6,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "resilient",
+      "word": "resilient",
+      "zh": "有韧性的",
+      "icon": "🌱",
+      "level": 6,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "elusive",
+      "word": "elusive",
+      "zh": "难以捉摸的",
+      "icon": "🦊",
+      "level": 6,
+      "category": "core",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "symbiotic",
+      "word": "symbiotic",
+      "zh": "共生的",
+      "icon": "🐠",
+      "level": 6,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "scavenger",
+      "word": "scavenger",
+      "zh": "食腐动物 / 拾荒者",
+      "icon": "🦅",
+      "level": 6,
+      "category": "interest",
+      "topic": "animal",
+      "pack": "core_v1"
+    },
+    {
+      "id": "maneuver",
+      "word": "maneuver",
+      "zh": "巧妙操控 / 机动",
+      "icon": "✈️",
+      "level": 6,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "retaliate",
+      "word": "retaliate",
+      "zh": "反击",
+      "icon": "⚔️",
+      "level": 6,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "decipher",
+      "word": "decipher",
+      "zh": "破译",
+      "icon": "📜",
+      "level": 6,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "improvise",
+      "word": "improvise",
+      "zh": "即兴发挥",
+      "icon": "🎻",
+      "level": 6,
+      "category": "interest",
+      "topic": "music",
+      "pack": "core_v1"
+    },
+    {
+      "id": "synchronize",
+      "word": "synchronize",
+      "zh": "同步",
+      "icon": "🔄",
+      "level": 6,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "amplify",
+      "word": "amplify",
+      "zh": "放大 / 增强",
+      "icon": "📢",
+      "level": 6,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "crescendo",
+      "word": "crescendo",
+      "zh": "渐强（音乐）",
+      "icon": "🎼",
+      "level": 6,
+      "category": "interest",
+      "topic": "music",
+      "pack": "core_v1"
+    },
+    {
+      "id": "staccato",
+      "word": "staccato",
+      "zh": "断奏 / 跳音",
+      "icon": "🎵",
+      "level": 6,
+      "category": "interest",
+      "topic": "music",
+      "pack": "core_v1"
+    },
+    {
+      "id": "ingenuity",
+      "word": "ingenuity",
+      "zh": "独创性 / 巧思",
+      "icon": "💡",
+      "level": 6,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "perseverance",
+      "word": "perseverance",
+      "zh": "毅力",
+      "icon": "⛰️",
+      "level": 6,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "anomaly",
+      "word": "anomaly",
+      "zh": "异常现象",
+      "icon": "🌀",
+      "level": 6,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    },
+    {
+      "id": "artifact",
+      "word": "artifact",
+      "zh": "古代遗物",
+      "icon": "🏺",
+      "level": 6,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "citadel",
+      "word": "citadel",
+      "zh": "堡垒 / 卫城",
+      "icon": "🏰",
+      "level": 6,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "monolith",
+      "word": "monolith",
+      "zh": "巨石碑",
+      "icon": "🗿",
+      "level": 6,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "vortex",
+      "word": "vortex",
+      "zh": "漩涡",
+      "icon": "🌊",
+      "level": 6,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "ember",
+      "word": "ember",
+      "zh": "余烬 / 火星",
+      "icon": "🔥",
+      "level": 6,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "chasm",
+      "word": "chasm",
+      "zh": "深渊 / 峡谷裂缝",
+      "icon": "🕳️",
+      "level": 6,
+      "category": "interest",
+      "topic": "mc",
+      "pack": "core_v1"
+    },
+    {
+      "id": "pinnacle",
+      "word": "pinnacle",
+      "zh": "顶峰",
+      "icon": "🏔️",
+      "level": 6,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "tundra",
+      "word": "tundra",
+      "zh": "苔原 / 冻土带",
+      "icon": "❄️",
+      "level": 6,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "savanna",
+      "word": "savanna",
+      "zh": "热带草原",
+      "icon": "🦒",
+      "level": 6,
+      "category": "interest",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "canopy",
+      "word": "canopy",
+      "zh": "树冠层",
+      "icon": "🌳",
+      "level": 6,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "stealth",
+      "word": "stealth",
+      "zh": "隐藏行踪",
+      "icon": "🫥",
+      "level": 6,
+      "category": "core",
+      "topic": "action",
+      "pack": "core_v1"
+    },
+    {
+      "id": "catalyst",
+      "word": "catalyst",
+      "zh": "催化剂",
+      "icon": "⚗️",
+      "level": 6,
+      "category": "core",
+      "topic": "nature",
+      "pack": "core_v1"
+    },
+    {
+      "id": "synthesis",
+      "word": "synthesis",
+      "zh": "合成 / 综合",
+      "icon": "🧬",
+      "level": 6,
+      "category": "core",
+      "topic": "daily",
+      "pack": "core_v1"
+    }
+  ]
+}

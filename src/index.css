@@ -1,0 +1,354 @@
+@import "tailwindcss";
+
+:root {
+  --bg-sky-top: #141e2e;
+  --bg-sky-bot: #1f334b;
+  --panel-bg: #222e40;
+  --panel-light: #2c3b52;
+  --border-dark: #0c121c;
+  --border-light: #4d6485;
+  --grass: #58b947;
+  --grass-dark: #38842c;
+  --diamond: #4ce0d2;
+  --diamond-dark: #1d8f86;
+  --gold: #f6c43c;
+  --gold-dark: #b67d10;
+  --amethyst: #a864e8;
+  --amethyst-dark: #633199;
+  --wood: #a87143;
+  --wood-dark: #6b4222;
+  --text-main: #f4f7fb;
+  --text-sub: #a9bdd4;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Segoe UI", sans-serif;
+  color: var(--text-main);
+  background-color: var(--bg-sky-top);
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(76, 224, 210, 0.12), transparent 36%),
+    radial-gradient(circle at 82% 84%, rgba(168, 100, 232, 0.14), transparent 38%),
+    linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(180deg, var(--bg-sky-top) 0%, var(--bg-sky-bot) 100%);
+  background-size:
+    100% 100%,
+    100% 100%,
+    28px 28px,
+    28px 28px,
+    100% 100%;
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+.safe-shell {
+  padding-top: max(14px, env(safe-area-inset-top));
+  padding-bottom: max(28px, env(safe-area-inset-bottom));
+  padding-left: max(14px, env(safe-area-inset-left));
+  padding-right: max(14px, env(safe-area-inset-right));
+}
+
+/* Minecraft 方块斜边面板 */
+.pixel-panel {
+  background: linear-gradient(180deg, rgba(39, 52, 72, 0.96) 0%, rgba(28, 39, 55, 0.98) 100%);
+  border: 3px solid var(--border-dark);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.25),
+    0 6px 0 rgba(8, 12, 20, 0.78);
+}
+
+.pixel-inset {
+  background: rgba(15, 23, 36, 0.65);
+  border: 2px solid #101826;
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.45),
+    0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* 3D 像素斜边按钮 */
+.pixel-btn {
+  border: 3px solid var(--border-dark);
+  border-radius: 10px;
+  font-weight: 800;
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.22),
+    0 4px 0 var(--border-dark);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.14s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.pixel-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.22),
+    0 1px 0 var(--border-dark);
+}
+
+.pixel-btn:disabled {
+  cursor: default;
+}
+
+.pixel-btn-green {
+  background: linear-gradient(180deg, #63c74d 0%, #449e34 100%);
+}
+.pixel-btn-gold {
+  background: linear-gradient(180deg, #ffd14d 0%, #d89614 100%);
+  color: #241700;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.pixel-btn-diamond {
+  background: linear-gradient(180deg, #2fb8b5 0%, #1c8588 100%);
+}
+.pixel-btn-wood {
+  background: linear-gradient(180deg, #b87c49 0%, #835128 100%);
+}
+.pixel-btn-slate {
+  background: linear-gradient(180deg, #4d607c 0%, #344359 100%);
+}
+
+/* 科技感扫描舞台框 */
+.scanner-stage {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(76, 224, 210, 0.14), rgba(14, 23, 38, 0.94) 70%);
+  border: 2.5px solid rgba(76, 224, 210, 0.45);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 0 28px rgba(31, 149, 152, 0.18),
+    0 8px 24px rgba(0, 0, 0, 0.38);
+}
+
+.scanner-stage.gold-glow {
+  border-color: rgba(246, 196, 60, 0.85);
+  background:
+    radial-gradient(circle at 50% 40%, rgba(246, 196, 60, 0.2), rgba(14, 23, 38, 0.94) 72%);
+  box-shadow:
+    inset 0 0 32px rgba(246, 196, 60, 0.24),
+    0 0 24px rgba(246, 196, 60, 0.18);
+}
+
+.scanner-stage.scan-glow {
+  border-color: rgba(76, 224, 210, 0.9);
+  box-shadow:
+    inset 0 0 32px rgba(76, 224, 210, 0.26),
+    0 0 24px rgba(76, 224, 210, 0.2);
+}
+
+.scanner-stage.charge-glow {
+  border-color: rgba(96, 226, 255, 0.95);
+  background:
+    radial-gradient(circle at 50% 38%, rgba(56, 217, 232, 0.24), rgba(139, 92, 246, 0.18) 48%, rgba(14, 23, 38, 0.95) 78%);
+  box-shadow:
+    inset 0 0 34px rgba(76, 224, 210, 0.28),
+    0 0 26px rgba(139, 92, 246, 0.3);
+}
+
+.scanner-stage.diamond-glow {
+  border-color: rgba(185, 242, 255, 0.95);
+  background:
+    radial-gradient(circle at 50% 40%, rgba(114, 248, 255, 0.24), rgba(168, 100, 232, 0.16) 45%, rgba(14, 23, 38, 0.95) 75%);
+  box-shadow:
+    inset 0 0 36px rgba(135, 235, 255, 0.3),
+    0 0 28px rgba(168, 100, 232, 0.28);
+}
+
+@keyframes laserSweep {
+  0% {
+    top: 8%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    top: 88%;
+    opacity: 0;
+  }
+}
+
+.scan-laser-line {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #7cfef0, #ffffff, #7cfef0, transparent);
+  box-shadow:
+    0 0 14px #4ce0d2,
+    0 0 28px #4ce0d2;
+  border-radius: 999px;
+  animation: laserSweep 0.65s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 15;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.26);
+    opacity: 0;
+  }
+}
+
+.sound-pulse-ring {
+  animation: pulseRing 1.3s ease-out infinite;
+}
+
+@keyframes softNudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+.soft-nudge {
+  animation: softNudge 0.34s ease;
+}
+
+@keyframes particlePop {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--px, 0px), var(--py, -40px)) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.particle-dot {
+  position: absolute;
+  pointer-events: none;
+  animation: particlePop 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 炫卡 3D 翻转与全息折射光泽 */
+.card-perspective {
+  perspective: 1000px;
+}
+
+.card-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.card-face-back {
+  transform: rotateY(180deg);
+}
+
+.holo-gold {
+  background:
+    linear-gradient(125deg, rgba(255, 240, 175, 0.14) 0%, rgba(255, 255, 255, 0.02) 45%, rgba(255, 200, 75, 0.18) 100%),
+    linear-gradient(170deg, #4b3818 0%, #2b2112 100%);
+  border: 3px solid #f6c43c;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 243, 184, 0.45),
+    0 5px 0 #101622,
+    0 10px 20px rgba(246, 196, 60, 0.14);
+}
+
+.holo-scan {
+  background:
+    linear-gradient(125deg, rgba(114, 248, 236, 0.15) 0%, rgba(168, 100, 232, 0.12) 55%, rgba(76, 224, 210, 0.18) 100%),
+    linear-gradient(170deg, #1b384d 0%, #172438 100%);
+  border: 3px solid #4ce0d2;
+  box-shadow:
+    inset 0 0 0 2px rgba(173, 251, 244, 0.4),
+    0 5px 0 #101622,
+    0 10px 20px rgba(76, 224, 210, 0.14);
+}
+
+.holo-diamond {
+  background:
+    linear-gradient(130deg, rgba(185, 246, 255, 0.26) 0%, rgba(188, 130, 255, 0.2) 38%, rgba(255, 236, 165, 0.18) 70%, rgba(124, 254, 240, 0.25) 100%),
+    linear-gradient(165deg, #214063 0%, #27224d 55%, #16263d 100%);
+  border: 3px solid #b9f2ff;
+  box-shadow:
+    inset 0 0 0 2px rgba(235, 252, 255, 0.65),
+    0 5px 0 #101622,
+    0 0 22px rgba(130, 235, 255, 0.28);
+}
+
+.holo-sheen {
+  position: relative;
+}
+
+.holo-sheen::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.16) 46%,
+    rgba(130, 250, 240, 0.18) 51%,
+    rgba(255, 235, 145, 0.16) 56%,
+    transparent 68%
+  );
+  transform: translateX(-35%) rotate(12deg);
+  pointer-events: none;
+  transition: transform 0.6s ease;
+}
+
+.holo-sheen:hover::after {
+  transform: translateX(35%) rotate(12deg);
+}
+
+/* 文字描边效果，还原像素游戏标题质感 */
+.title-stroke {
+  text-shadow:
+    0 2px 0 #0c121c,
+    0 4px 12px rgba(0, 0, 0, 0.45);
+}

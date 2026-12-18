@@ -1,0 +1,2213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>方块炫卡图鉴 · Scott's Block Atlas</title>
+<style>
+  :root {
+    --bg-sky-top: #182334;
+    --bg-sky-bot: #22354d;
+    --panel-bg: #263244;
+    --panel-light: #314158;
+    --border-dark: #101722;
+    --border-light: #4a607d;
+    --grass: #5cb85c;
+    --grass-dark: #3b823b;
+    --diamond: #4ce0d2;
+    --diamond-dark: #259e93;
+    --gold: #f5c542;
+    --gold-dark: #b98916;
+    --amethyst: #b37feb;
+    --amethyst-dark: #7444b5;
+    --wood: #9e6b43;
+    --wood-dark: #6c4527;
+    --text-main: #f4f7fb;
+    --text-sub: #a9bdd4;
+    --soft-warn: #f0ad4e;
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    color: var(--text-main);
+    background:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(180deg, var(--bg-sky-top) 0%, var(--bg-sky-bot) 100%);
+    background-size: 28px 28px, 28px 28px, 100% 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px 14px 36px;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 760px;
+  }
+
+  /* Top Bar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .block-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 6px;
+    border: 3px solid var(--border-dark);
+    background: linear-gradient(180deg, #5cb85c 0%, #5cb85c 36%, #8b5a2b 36%, #8b5a2b 100%);
+    box-shadow: inset 0 3px 0 rgba(255,255,255,0.3), 0 4px 0 var(--border-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    line-height: 1.15;
+  }
+
+  .brand-sub {
+    font-size: 12px;
+    color: var(--text-sub);
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .icon-btn {
+    background: var(--panel-bg);
+    color: var(--text-main);
+    border: 2px solid var(--border-dark);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,0.12), 0 3px 0 var(--border-dark);
+    border-radius: 8px;
+    padding: 7px 11px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: transform 0.08s ease;
+  }
+
+  .icon-btn:active {
+    transform: translateY(2px);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,0.12), 0 1px 0 var(--border-dark);
+  }
+
+  .parent-trigger {
+    opacity: 0.65;
+    font-size: 12px;
+    padding: 7px 9px;
+  }
+  .parent-trigger:hover { opacity: 1; }
+
+  /* Blocky Panel */
+  .panel {
+    background: var(--panel-bg);
+    border: 3px solid var(--border-dark);
+    border-radius: var(--radius-lg);
+    box-shadow: inset 0 3px 0 rgba(255,255,255,0.1), 0 6px 0 rgba(10,15,24,0.7);
+    padding: 20px;
+  }
+
+  .hidden { display: none !important; }
+
+  /* Home View */
+  .hero-banner {
+    text-align: center;
+    padding: 12px 6px 20px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(76, 224, 210, 0.14);
+    border: 1.5px solid rgba(76, 224, 210, 0.45);
+    color: var(--diamond);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  .hero-title {
+    margin: 0 0 8px;
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+  }
+
+  .hero-desc {
+    margin: 0 auto;
+    max-width: 520px;
+    color: var(--text-sub);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-top: 18px;
+  }
+
+  @media (max-width: 580px) {
+    .mode-grid { grid-template-columns: 1fr; }
+  }
+
+  .mode-card {
+    position: relative;
+    background: var(--panel-light);
+    border: 3px solid var(--border-dark);
+    border-radius: var(--radius-md);
+    padding: 18px 16px;
+    text-align: left;
+    cursor: pointer;
+    color: var(--text-main);
+    box-shadow: inset 0 3px 0 rgba(255,255,255,0.14), 0 5px 0 var(--border-dark);
+    transition: transform 0.1s ease, border-color 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .mode-card:hover { border-color: var(--diamond); }
+  .mode-card:active {
+    transform: translateY(3px);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,0.12), 0 2px 0 var(--border-dark);
+  }
+
+  .mode-card.listening {
+    background: linear-gradient(160deg, #27475e 0%, #24384e 100%);
+  }
+  .mode-card.reading {
+    background: linear-gradient(160deg, #3c315b 0%, #292948 100%);
+  }
+
+  .mode-icon {
+    font-size: 34px;
+    line-height: 1;
+  }
+
+  .mode-name {
+    font-size: 19px;
+    font-weight: 800;
+  }
+
+  .mode-sub {
+    font-size: 13px;
+    color: var(--text-sub);
+    line-height: 1.45;
+  }
+
+  .mode-pill {
+    margin-top: 4px;
+    align-self: flex-start;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: rgba(0,0,0,0.28);
+    color: var(--gold);
+  }
+
+  .camp-strip {
+    margin-top: 16px;
+    background: rgba(16, 23, 34, 0.45);
+    border: 2px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .camp-stats {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--text-sub);
+  }
+
+  .camp-stats strong {
+    color: var(--gold);
+    font-size: 16px;
+  }
+
+  /* Pixel Button */
+  .mc-btn {
+    border: 3px solid var(--border-dark);
+    border-radius: 10px;
+    padding: 11px 18px;
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: inset 0 3px 0 rgba(255,255,255,0.28), 0 4px 0 var(--border-dark);
+    transition: transform 0.08s ease, filter 0.12s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+
+  .mc-btn:active {
+    transform: translateY(3px);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,0.22), 0 1px 0 var(--border-dark);
+  }
+
+  .mc-btn.green { background: var(--grass); }
+  .mc-btn.diamond { background: var(--diamond-dark); }
+  .mc-btn.amethyst { background: var(--amethyst-dark); }
+  .mc-btn.gold { background: var(--gold-dark); }
+  .mc-btn.slate { background: #465770; }
+
+  /* Game View */
+  .game-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .progress-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-sub);
+  }
+
+  .progress-bar {
+    height: 12px;
+    background: #141d2b;
+    border: 2px solid var(--border-dark);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--grass) 0%, var(--diamond) 100%);
+    transition: width 0.3s ease;
+  }
+
+  /* Mystery Card Stage */
+  .stage-card {
+    position: relative;
+    background: radial-gradient(circle at 50% 20%, #344a66 0%, #1d293a 100%);
+    border: 3px solid var(--border-dark);
+    border-radius: var(--radius-lg);
+    padding: 24px 18px 20px;
+    text-align: center;
+    margin-bottom: 16px;
+    overflow: hidden;
+    min-height: 188px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .stage-card.scanning::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, transparent, var(--diamond), #fff, var(--diamond), transparent);
+    box-shadow: 0 0 18px var(--diamond);
+    animation: scanBeam 0.65s ease-in-out forwards;
+  }
+
+  @keyframes scanBeam {
+    0% { top: 0%; opacity: 1; }
+    100% { top: 100%; opacity: 0.2; }
+  }
+
+  .stage-card.summon-gold {
+    border-color: var(--gold);
+    box-shadow: 0 0 24px rgba(245, 197, 66, 0.32);
+  }
+
+  .stage-card.summon-scan {
+    border-color: var(--diamond);
+    box-shadow: 0 0 24px rgba(76, 224, 210, 0.28);
+  }
+
+  .topic-tag {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(0,0,0,0.32);
+    color: var(--text-sub);
+  }
+
+  .channel-tag {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(76, 224, 210, 0.16);
+    color: var(--diamond);
+  }
+
+  .sound-orb {
+    width: 82px;
+    height: 82px;
+    border-radius: 16px;
+    border: 3px solid var(--border-dark);
+    background: linear-gradient(145deg, #3ac9bc, #208178);
+    box-shadow: inset 0 4px 0 rgba(255,255,255,0.35), 0 5px 0 var(--border-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    cursor: pointer;
+    transition: transform 0.12s ease;
+  }
+
+  .sound-orb:active { transform: scale(0.95); }
+  .sound-orb.playing { animation: pulseOrb 0.7s ease-in-out infinite; }
+
+  @keyframes pulseOrb {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(76, 224, 210, 0.55), 0 5px 0 var(--border-dark); }
+    50% { transform: scale(1.06); box-shadow: 0 0 0 14px rgba(76, 224, 210, 0), 0 5px 0 var(--border-dark); }
+  }
+
+  .audio-controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 2px;
+  }
+
+  .mini-pill-btn {
+    background: rgba(255,255,255,0.1);
+    color: var(--text-main);
+    border: 1.5px solid rgba(255,255,255,0.2);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .mini-pill-btn:active { background: rgba(255,255,255,0.2); }
+
+  .reading-word {
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #fff;
+    text-shadow: 0 3px 0 var(--border-dark);
+    padding: 8px 16px;
+  }
+
+  .reveal-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    animation: popIn 0.25s ease-out;
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0.86); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .reveal-icon { font-size: 52px; line-height: 1.1; }
+  .reveal-en { font-size: 28px; font-weight: 900; color: #fff; }
+  .reveal-zh { font-size: 18px; font-weight: 700; color: var(--gold); }
+  .reveal-badge {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-top: 2px;
+  }
+  .reveal-badge.gold { background: rgba(245, 197, 66, 0.2); color: var(--gold); border: 1px solid var(--gold); }
+  .reveal-badge.scan { background: rgba(76, 224, 210, 0.2); color: var(--diamond); border: 1px solid var(--diamond); }
+
+  .feedback-line {
+    min-height: 24px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--soft-warn);
+    margin-bottom: 10px;
+  }
+
+  /* Options Grid */
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .opt-btn {
+    background: var(--panel-light);
+    border: 3px solid var(--border-dark);
+    border-radius: var(--radius-md);
+    padding: 15px 12px;
+    color: var(--text-main);
+    cursor: pointer;
+    box-shadow: inset 0 3px 0 rgba(255,255,255,0.12), 0 4px 0 var(--border-dark);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--diamond);
+    background: #3a4e69;
+  }
+
+  .opt-btn:active:not(:disabled) {
+    transform: translateY(2px);
+  }
+
+  .opt-btn.soft-miss {
+    animation: gentleShake 0.35s ease;
+    border-color: var(--soft-warn);
+    background: rgba(240, 173, 78, 0.16);
+    opacity: 0.7;
+  }
+
+  .opt-btn.correct-hit {
+    border-color: var(--gold);
+    background: rgba(245, 197, 66, 0.22);
+  }
+
+  @keyframes gentleShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  .opt-emoji {
+    font-size: 30px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .opt-text {
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  .action-footer {
+    margin-top: 14px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .scanner-btn {
+    flex: 1;
+    min-width: 220px;
+    background: linear-gradient(180deg, #2b8f87 0%, #1f6b65 100%);
+  }
+
+  .next-btn {
+    flex: 1;
+    min-width: 220px;
+  }
+
+  /* Summary / Camp Gallery */
+  .summary-hero {
+    text-align: center;
+    padding: 8px 0 16px;
+  }
+
+  .summary-hero h2 {
+    margin: 6px 0 6px;
+    font-size: 24px;
+  }
+
+  .summary-hero p {
+    margin: 0;
+    color: var(--text-sub);
+    font-size: 14px;
+  }
+
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 14px 0;
+  }
+
+  .filter-chip {
+    background: rgba(255,255,255,0.07);
+    color: var(--text-sub);
+    border: 1.5px solid var(--border-light);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .filter-chip.active {
+    background: var(--diamond-dark);
+    color: #fff;
+    border-color: var(--diamond);
+  }
+
+  .card-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+    gap: 10px;
+    max-height: 430px;
+    overflow-y: auto;
+    padding: 4px 2px;
+  }
+
+  .collect-card {
+    position: relative;
+    background: linear-gradient(155deg, #2d3e56 0%, #1c2838 100%);
+    border: 2.5px solid var(--gold);
+    border-radius: 12px;
+    padding: 12px 8px;
+    text-align: center;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.12s ease;
+  }
+
+  .collect-card:hover { transform: translateY(-2px); }
+  .collect-card.scanned { border-color: var(--diamond); }
+
+  .collect-card::before {
+    content: "";
+    position: absolute;
+    top: -60%; left: -60%;
+    width: 220%; height: 220%;
+    background: linear-gradient(115deg, transparent 42%, rgba(255,255,255,0.14) 50%, transparent 58%);
+    pointer-events: none;
+  }
+
+  .collect-card .c-badge {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 999px;
+    display: inline-block;
+    margin-bottom: 5px;
+  }
+  .collect-card.mastered .c-badge { background: rgba(245,197,66,0.2); color: var(--gold); }
+  .collect-card.scanned .c-badge { background: rgba(76,224,210,0.2); color: var(--diamond); }
+
+  .collect-card .c-icon { font-size: 32px; line-height: 1.15; }
+  .collect-card .c-en { font-size: 14px; font-weight: 800; margin-top: 4px; color: #fff; word-break: break-word; }
+  .collect-card .c-zh { font-size: 12px; color: var(--text-sub); margin-top: 2px; }
+
+  /* Parent Modal & Dashboard */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 13, 21, 0.78);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 99;
+  }
+
+  .modal-box {
+    width: 100%;
+    max-width: 360px;
+    background: var(--panel-bg);
+    border: 3px solid var(--border-dark);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    text-align: center;
+  }
+
+  .modal-box input {
+    width: 100%;
+    padding: 10px 12px;
+    margin: 12px 0;
+    border-radius: 8px;
+    border: 2px solid var(--border-light);
+    background: #141d2b;
+    color: #fff;
+    font-size: 18px;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  .parent-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 14px 0;
+  }
+
+  @media (max-width: 580px) {
+    .parent-grid { grid-template-columns: 1fr; }
+  }
+
+  .stat-card {
+    background: #1b2636;
+    border: 2px solid var(--border-light);
+    border-radius: 12px;
+    padding: 14px;
+  }
+
+  .stat-label { font-size: 12px; color: var(--text-sub); font-weight: 700; }
+  .stat-big { font-size: 26px; font-weight: 900; color: var(--gold); margin: 4px 0; }
+  .stat-note { font-size: 12px; color: var(--diamond); line-height: 1.4; }
+
+  .bar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 10px;
+  }
+
+  .bar-row {
+    display: grid;
+    grid-template-columns: 110px 1fr 78px;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .bar-track {
+    height: 10px;
+    background: #121a26;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--diamond), var(--grass));
+    border-radius: 999px;
+  }
+
+  .word-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+    max-height: 180px;
+    overflow-y: auto;
+  }
+
+  .w-chip {
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+  }
+  .w-chip.miss { border-color: rgba(76,224,210,0.45); color: var(--diamond); }
+  .w-chip.ok { border-color: rgba(245,197,66,0.45); color: var(--gold); }
+
+  .section-h {
+    font-size: 14px;
+    font-weight: 800;
+    margin: 18px 0 8px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .settings-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: #1b2636;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 12px;
+    font-size: 13px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #101722;
+    border: 2px solid var(--diamond);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    z-index: 120;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="block-logo">🧭</div>
+      <div>
+        <div class="brand-title">方块炫卡图鉴</div>
+        <div class="brand-sub">Scott's Block Atlas · 零压力探索模式</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="btnMute" title="开关音效">🔊 音效开</button>
+      <button class="icon-btn" id="btnCampNav">🎒 图鉴</button>
+      <button class="icon-btn parent-trigger" id="btnParentEntry" title="家长面板">⚙️</button>
+    </div>
+  </header>
+
+  <!-- VIEW 1: HOME -->
+  <main id="viewHome" class="panel">
+    <div class="hero-banner">
+      <div class="hero-badge">⛏️ 方块世界探险 · 每次 5 分钟</div>
+      <h1 class="hero-title">欢迎来到方块生态营地！</h1>
+      <p class="hero-desc">
+        选一个探险频道，唤醒隐藏在方块里的动物、道具和技能炫卡。<br/>
+        遇到不认识的词？点一下 <strong>图鉴扫描仪</strong> 就能直接收录进背包！
+      </p>
+    </div>
+
+    <div class="mode-grid">
+      <button class="mode-card listening" id="startListening">
+        <div class="mode-icon">🎧</div>
+        <div class="mode-name">听音召唤</div>
+        <div class="mode-sub">听英文声音信号，找出对应的方块炫卡。像看 MC 英文视频一样用耳朵探险！</div>
+        <div class="mode-pill" id="pillListenStats">已收集 0 张 · 推荐先玩</div>
+      </button>
+
+      <button class="mode-card reading" id="startReading">
+        <div class="mode-icon">📜</div>
+        <div class="mode-name">铭文解码</div>
+        <div class="mode-sub">看方块上的英文铭文，召唤对应卡片。不确定随时用扫描仪听读音解锁！</div>
+        <div class="mode-pill" id="pillReadStats">已收集 0 张 · 视觉探险</div>
+      </button>
+    </div>
+
+    <div class="camp-strip">
+      <div class="camp-stats">
+        <span>已收集炫卡 <strong id="homeTotalCards">0</strong> 张</span>
+        <span>熟练召唤 <strong id="homeMasteredCards">0</strong></span>
+        <span>扫描发现 <strong id="homeScannedCards">0</strong></span>
+      </div>
+      <button class="mc-btn gold" id="btnOpenCampFromHome">查看我的炫卡册</button>
+    </div>
+  </main>
+
+  <!-- VIEW 2: GAMEPLAY -->
+  <section id="viewGame" class="panel hidden">
+    <div class="game-header">
+      <button class="icon-btn" id="btnExitGame">⛺ 回营地</button>
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="gameModeLabel">🎧 听音召唤</span>
+          <span id="gameProgressText">1 / 25</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="gameProgressFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-card" id="stageCard">
+      <div class="topic-tag" id="stageTopicTag">🐾 动物群系</div>
+      <div class="channel-tag" id="stageChannelTag">信号接收中</div>
+
+      <!-- Prompt area -->
+      <div id="promptListening" class="hidden" style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+        <button class="sound-orb" id="btnPlayAudio" title="点击重听">🔊</button>
+        <div class="audio-controls">
+          <button class="mini-pill-btn" id="btnReplayNormal">▶ 再听一遍</button>
+          <button class="mini-pill-btn" id="btnReplaySlow">🐢 慢速听</button>
+        </div>
+      </div>
+
+      <div id="promptReading" class="hidden" style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+        <div class="reading-word" id="readingWordText">diamond</div>
+        <div style="font-size:12px;color:var(--text-sub);">看看铭文，选出对应的方块卡，或点扫描仪查看</div>
+      </div>
+
+      <!-- Revealed card area -->
+      <div id="revealArea" class="reveal-box hidden">
+        <div class="reveal-icon" id="revIcon">💎</div>
+        <div class="reveal-en" id="revEn">diamond</div>
+        <div class="reveal-zh" id="revZh">钻石</div>
+        <div class="reveal-badge gold" id="revBadge">✨ 召唤成功！已收入炫卡册</div>
+        <button class="mini-pill-btn" id="btnRevealSpeak" style="margin-top:4px;">🔊 听发音</button>
+      </div>
+    </div>
+
+    <div class="feedback-line" id="feedbackLine"></div>
+
+    <div class="options-grid" id="optionsGrid"></div>
+
+    <div class="action-footer">
+      <button class="mc-btn scanner-btn" id="btnScanner">🔍 图鉴扫描仪（不认识，扫一下解锁）</button>
+      <button class="mc-btn green next-btn hidden" id="btnNextCard">下一张方块卡 ➔</button>
+    </div>
+  </section>
+
+  <!-- VIEW 3: SESSION SUMMARY / CAMP GALLERY -->
+  <section id="viewCamp" class="panel hidden">
+    <div class="summary-hero">
+      <div style="font-size:44px;" id="campHeroEmoji">⛺</div>
+      <h2 id="campHeroTitle">派派的方块炫卡册</h2>
+      <p id="campHeroSub">点击任意卡片可以重听英文发音，继续探险就能解锁更多稀有卡！</p>
+    </div>
+
+    <div class="action-footer" style="margin-top:0;margin-bottom:12px;">
+      <button class="mc-btn green" id="btnBackHome">返回营地首页</button>
+      <button class="mc-btn diamond" id="btnPlayAgain">再探险一局</button>
+    </div>
+
+    <div class="filter-bar" id="campFilters">
+      <button class="filter-chip active" data-filter="all">全部卡片</button>
+      <button class="filter-chip" data-filter="mastered">✨ 熟练召唤卡</button>
+      <button class="filter-chip" data-filter="scanned">🔍 扫描探索卡</button>
+      <button class="filter-chip" data-filter="mc">⛏️ 方块冒险</button>
+      <button class="filter-chip" data-filter="animal">🐾 动物</button>
+      <button class="filter-chip" data-filter="music">🎻 音乐彩蛋</button>
+    </div>
+
+    <div class="card-gallery" id="cardGallery"></div>
+  </section>
+
+  <!-- VIEW 4: PARENT DASHBOARD -->
+  <section id="viewParent" class="panel hidden">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+      <div>
+        <h2 style="margin:0;font-size:20px;">📊 家长洞察面板（派派词汇画像）</h2>
+        <div style="font-size:12px;color:var(--text-sub);margin-top:3px;">仅基于首次独立选对计入熟练度，多局不重复采样自动累积提升精度</div>
+      </div>
+      <button class="icon-btn" id="btnCloseParent">返回孩子界面</button>
+    </div>
+
+    <div class="parent-grid">
+      <div class="stat-card">
+        <div class="stat-label">🎧 听力词汇量估算（听音召唤）</div>
+        <div class="stat-big" id="pListenRange">待采样</div>
+        <div class="stat-note" id="pListenMeta">尚未开始听音探险</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">📜 认读词汇量估算（铭文解码）</div>
+        <div class="stat-big" id="pReadRange">待采样</div>
+        <div class="stat-note" id="pReadMeta">尚未开始认读探险</div>
+      </div>
+    </div>
+
+    <div class="filter-bar" id="parentChannelSwitch" style="margin-bottom:6px;">
+      <button class="filter-chip active" data-pchan="listening">查看：听力维度详情</button>
+      <button class="filter-chip" data-pchan="reading">查看：认读维度详情</button>
+    </div>
+
+    <div class="section-h">
+      <span>通用核心词 vs. 兴趣拓展词（MC/动物/音乐）</span>
+    </div>
+    <div class="stat-card">
+      <div class="bar-list" id="pCoreVsInterest"></div>
+    </div>
+
+    <div class="section-h">
+      <span>L1–L6 难度阶梯掌握分布</span>
+    </div>
+    <div class="stat-card">
+      <div class="bar-list" id="pTierBars"></div>
+    </div>
+
+    <div class="section-h">
+      <span>主题分布</span>
+    </div>
+    <div class="stat-card">
+      <div class="bar-list" id="pTopicBars"></div>
+    </div>
+
+    <div class="section-h">
+      <span>词表记录（点击可切换）</span>
+      <div style="display:flex;gap:6px;">
+        <button class="filter-chip active" id="tabWordsMiss">待解锁 / 扫描词</button>
+        <button class="filter-chip" id="tabWordsOk">已熟练掌握词</button>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="word-chips" id="pWordChips"></div>
+    </div>
+
+    <div class="settings-row">
+      <div>
+        <strong>单局卡片数量：</strong>
+        <select id="selSessionLen" style="background:#101722;color:#fff;border:1.5px solid var(--border-light);border-radius:6px;padding:4px 8px;font-weight:700;">
+          <option value="15">15 张（约 3 分钟超轻局）</option>
+          <option value="25" selected>25 张（约 5–6 分钟标准局）</option>
+          <option value="30">30 张（约 7 分钟探索局）</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="mc-btn diamond" id="btnExportMd" style="padding:8px 13px;font-size:13px;">📋 复制 Markdown 报告</button>
+        <button class="mc-btn slate" id="btnResetAll" style="padding:8px 13px;font-size:13px;">🗑️ 清空记录</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Parent Gate Modal -->
+<div class="modal-backdrop hidden" id="parentGateModal">
+  <div class="modal-box">
+    <div style="font-size:28px;margin-bottom:6px;">🔐</div>
+    <div style="font-size:17px;font-weight:800;">进入家长洞察面板</div>
+    <div style="font-size:13px;color:var(--text-sub);margin-top:4px;">请回答大人验证题：<strong id="gateQuestion">7 × 8 = ?</strong></div>
+    <input type="number" id="gateInput" placeholder="输入答案" inputmode="numeric" />
+    <div style="display:flex;gap:8px;justify-content:center;">
+      <button class="mc-btn slate" id="btnGateCancel" style="padding:9px 16px;font-size:14px;">取消</button>
+      <button class="mc-btn green" id="btnGateOk" style="padding:9px 18px;font-size:14px;">进入</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast"></div>
+
+<script>
+/* =========================================================
+   CURATED 6-TIER WORD BANK (~290+ words)
+   lvl 1: ~0-350   (RAZ A-D core + basic animals/MC)
+   lvl 2: ~350-700 (RAZ D-G / Pre-A1-A1)
+   lvl 3: ~700-1200 (A1-A2 / RAZ H-K)
+   lvl 4: ~1200-1800 (A2-B1 / MC commentary staples)
+   lvl 5: ~1800-2500 (B1+ spoken / science / adventure)
+   lvl 6: ~2500-3500+ (B2 stretch ceiling)
+   cat: 'core' | 'interest'
+   topic: 'animal' | 'mc' | 'action' | 'nature' | 'daily' | 'music'
+   ========================================================= */
+const WORD_BANK = [
+  // ---------- LEVEL 1 (48 words) ----------
+  {w:"cat",zh:"猫",ic:"🐱",lvl:1,cat:"interest",topic:"animal"},
+  {w:"dog",zh:"狗",ic:"🐶",lvl:1,cat:"interest",topic:"animal"},
+  {w:"pig",zh:"猪",ic:"🐷",lvl:1,cat:"interest",topic:"animal"},
+  {w:"sheep",zh:"绵羊",ic:"🐑",lvl:1,cat:"interest",topic:"animal"},
+  {w:"cow",zh:"奶牛",ic:"🐄",lvl:1,cat:"interest",topic:"animal"},
+  {w:"wolf",zh:"狼",ic:"🐺",lvl:1,cat:"interest",topic:"animal"},
+  {w:"bear",zh:"熊",ic:"🐻",lvl:1,cat:"interest",topic:"animal"},
+  {w:"horse",zh:"马",ic:"🐴",lvl:1,cat:"interest",topic:"animal"},
+  {w:"fish",zh:"鱼",ic:"🐟",lvl:1,cat:"interest",topic:"animal"},
+  {w:"bird",zh:"小鸟",ic:"🐦",lvl:1,cat:"interest",topic:"animal"},
+  {w:"frog",zh:"青蛙",ic:"🐸",lvl:1,cat:"interest",topic:"animal"},
+  {w:"duck",zh:"鸭子",ic:"🦆",lvl:1,cat:"interest",topic:"animal"},
+  {w:"wood",zh:"木头",ic:"🪵",lvl:1,cat:"interest",topic:"mc"},
+  {w:"rock",zh:"石头",ic:"🪨",lvl:1,cat:"interest",topic:"mc"},
+  {w:"sand",zh:"沙子",ic:"🏖️",lvl:1,cat:"interest",topic:"mc"},
+  {w:"fire",zh:"火",ic:"🔥",lvl:1,cat:"interest",topic:"mc"},
+  {w:"boat",zh:"小船",ic:"🚣",lvl:1,cat:"interest",topic:"mc"},
+  {w:"sword",zh:"剑",ic:"⚔️",lvl:1,cat:"interest",topic:"mc"},
+  {w:"bow",zh:"弓",ic:"🏹",lvl:1,cat:"interest",topic:"mc"},
+  {w:"dig",zh:"挖",ic:"⛏️",lvl:1,cat:"interest",topic:"action"},
+  {w:"build",zh:"建造",ic:"🧱",lvl:1,cat:"interest",topic:"action"},
+  {w:"apple",zh:"苹果",ic:"🍎",lvl:1,cat:"core",topic:"daily"},
+  {w:"water",zh:"水",ic:"💧",lvl:1,cat:"core",topic:"nature"},
+  {w:"tree",zh:"树",ic:"🌳",lvl:1,cat:"core",topic:"nature"},
+  {w:"sun",zh:"太阳",ic:"☀️",lvl:1,cat:"core",topic:"nature"},
+  {w:"rain",zh:"下雨",ic:"🌧️",lvl:1,cat:"core",topic:"nature"},
+  {w:"snow",zh:"雪",ic:"❄️",lvl:1,cat:"core",topic:"nature"},
+  {w:"run",zh:"跑",ic:"🏃",lvl:1,cat:"core",topic:"action"},
+  {w:"jump",zh:"跳",ic:"🦘",lvl:1,cat:"core",topic:"action"},
+  {w:"swim",zh:"游泳",ic:"🏊",lvl:1,cat:"core",topic:"action"},
+  {w:"open",zh:"打开",ic:"📂",lvl:1,cat:"core",topic:"action"},
+  {w:"find",zh:"找到",ic:"🔎",lvl:1,cat:"core",topic:"action"},
+  {w:"help",zh:"帮助",ic:"🤝",lvl:1,cat:"core",topic:"action"},
+  {w:"house",zh:"房子",ic:"🏠",lvl:1,cat:"core",topic:"daily"},
+  {w:"bed",zh:"床",ic:"🛏️",lvl:1,cat:"core",topic:"daily"},
+  {w:"door",zh:"门",ic:"🚪",lvl:1,cat:"core",topic:"daily"},
+  {w:"book",zh:"书",ic:"📖",lvl:1,cat:"core",topic:"daily"},
+  {w:"milk",zh:"牛奶",ic:"🥛",lvl:1,cat:"core",topic:"daily"},
+  {w:"egg",zh:"鸡蛋",ic:"🥚",lvl:1,cat:"core",topic:"daily"},
+  {w:"cake",zh:"蛋糕",ic:"🎂",lvl:1,cat:"core",topic:"daily"},
+  {w:"farm",zh:"农场",ic:"🚜",lvl:1,cat:"core",topic:"nature"},
+  {w:"night",zh:"夜晚",ic:"🌙",lvl:1,cat:"core",topic:"nature"},
+  {w:"light",zh:"光 / 灯",ic:"💡",lvl:1,cat:"core",topic:"daily"},
+  {w:"happy",zh:"开心",ic:"😄",lvl:1,cat:"core",topic:"daily"},
+  {w:"fast",zh:"快",ic:"⚡",lvl:1,cat:"core",topic:"daily"},
+  {w:"big",zh:"大的",ic:"🐘",lvl:1,cat:"core",topic:"daily"},
+  {w:"music",zh:"音乐",ic:"🎵",lvl:1,cat:"interest",topic:"music"},
+  {w:"song",zh:"歌曲",ic:"🎶",lvl:1,cat:"interest",topic:"music"},
+
+  // ---------- LEVEL 2 (50 words) ----------
+  {w:"chicken",zh:"鸡",ic:"🐔",lvl:2,cat:"interest",topic:"animal"},
+  {w:"rabbit",zh:"兔子",ic:"🐰",lvl:2,cat:"interest",topic:"animal"},
+  {w:"turtle",zh:"乌龟",ic:"🐢",lvl:2,cat:"interest",topic:"animal"},
+  {w:"spider",zh:"蜘蛛",ic:"🕷️",lvl:2,cat:"interest",topic:"animal"},
+  {w:"fox",zh:"狐狸",ic:"🦊",lvl:2,cat:"interest",topic:"animal"},
+  {w:"owl",zh:"猫头鹰",ic:"🦉",lvl:2,cat:"interest",topic:"animal"},
+  {w:"bee",zh:"蜜蜂",ic:"🐝",lvl:2,cat:"interest",topic:"animal"},
+  {w:"whale",zh:"鲸鱼",ic:"🐋",lvl:2,cat:"interest",topic:"animal"},
+  {w:"shark",zh:"鲨鱼",ic:"🦈",lvl:2,cat:"interest",topic:"animal"},
+  {w:"panda",zh:"熊猫",ic:"🐼",lvl:2,cat:"interest",topic:"animal"},
+  {w:"iron",zh:"铁",ic:"⚙️",lvl:2,cat:"interest",topic:"mc"},
+  {w:"gold",zh:"黄金",ic:"🥇",lvl:2,cat:"interest",topic:"mc"},
+  {w:"chest",zh:"宝箱",ic:"🧰",lvl:2,cat:"interest",topic:"mc"},
+  {w:"torch",zh:"火把",ic:"🔦",lvl:2,cat:"interest",topic:"mc"},
+  {w:"bucket",zh:"水桶",ic:"🪣",lvl:2,cat:"interest",topic:"mc"},
+  {w:"ladder",zh:"梯子",ic:"🪜",lvl:2,cat:"interest",topic:"mc"},
+  {w:"shield",zh:"盾牌",ic:"🛡️",lvl:2,cat:"interest",topic:"mc"},
+  {w:"arrow",zh:"箭",ic:"🏹",lvl:2,cat:"interest",topic:"mc"},
+  {w:"cave",zh:"洞穴",ic:"🕳️",lvl:2,cat:"interest",topic:"nature"},
+  {w:"craft",zh:"合成 / 制作",ic:"🔨",lvl:2,cat:"interest",topic:"mc"},
+  {w:"mine",zh:"采矿",ic:"⛏️",lvl:2,cat:"interest",topic:"mc"},
+  {w:"skeleton",zh:"骷髅",ic:"💀",lvl:2,cat:"interest",topic:"mc"},
+  {w:"monster",zh:"怪物",ic:"👾",lvl:2,cat:"interest",topic:"mc"},
+  {w:"violin",zh:"小提琴",ic:"🎻",lvl:2,cat:"interest",topic:"music"},
+  {w:"river",zh:"河流",ic:"🏞️",lvl:2,cat:"core",topic:"nature"},
+  {w:"mountain",zh:"高山",ic:"⛰️",lvl:2,cat:"core",topic:"nature"},
+  {w:"forest",zh:"森林",ic:"🌲",lvl:2,cat:"core",topic:"nature"},
+  {w:"island",zh:"岛屿",ic:"🏝️",lvl:2,cat:"core",topic:"nature"},
+  {w:"bridge",zh:"桥",ic:"🌉",lvl:2,cat:"core",topic:"daily"},
+  {w:"village",zh:"村庄",ic:"🏘️",lvl:2,cat:"core",topic:"daily"},
+  {w:"map",zh:"地图",ic:"🗺️",lvl:2,cat:"core",topic:"daily"},
+  {w:"honey",zh:"蜂蜜",ic:"🍯",lvl:2,cat:"core",topic:"daily"},
+  {w:"climb",zh:"攀爬",ic:"🧗",lvl:2,cat:"core",topic:"action"},
+  {w:"hide",zh:"躲藏",ic:"🙈",lvl:2,cat:"core",topic:"action"},
+  {w:"chase",zh:"追赶",ic:"💨",lvl:2,cat:"core",topic:"action"},
+  {w:"catch",zh:"抓住",ic:"🧤",lvl:2,cat:"core",topic:"action"},
+  {w:"carry",zh:"搬运",ic:"📦",lvl:2,cat:"core",topic:"action"},
+  {w:"break",zh:"打破",ic:"💥",lvl:2,cat:"core",topic:"action"},
+  {w:"drop",zh:"掉落 / 扔下",ic:"⬇️",lvl:2,cat:"core",topic:"action"},
+  {w:"push",zh:"推",ic:"👐",lvl:2,cat:"core",topic:"action"},
+  {w:"pull",zh:"拉",ic:"🪢",lvl:2,cat:"core",topic:"action"},
+  {w:"dark",zh:"黑暗的",ic:"🌑",lvl:2,cat:"core",topic:"nature"},
+  {w:"bright",zh:"明亮的",ic:"✨",lvl:2,cat:"core",topic:"nature"},
+  {w:"heavy",zh:"沉重的",ic:"🏋️",lvl:2,cat:"core",topic:"daily"},
+  {w:"empty",zh:"空的",ic:"🫙",lvl:2,cat:"core",topic:"daily"},
+  {w:"hungry",zh:"饥饿的",ic:"🍖",lvl:2,cat:"core",topic:"daily"},
+  {w:"tired",zh:"累的",ic:"😴",lvl:2,cat:"core",topic:"daily"},
+  {w:"secret",zh:"秘密",ic:"🤫",lvl:2,cat:"core",topic:"daily"},
+  {w:"giant",zh:"巨大的 / 巨人",ic:"🗿",lvl:2,cat:"core",topic:"daily"},
+  {w:"hero",zh:"英雄",ic:"🦸",lvl:2,cat:"core",topic:"daily"},
+
+  // ---------- LEVEL 3 (50 words) ----------
+  {w:"diamond",zh:"钻石",ic:"💎",lvl:3,cat:"interest",topic:"mc"},
+  {w:"emerald",zh:"绿宝石",ic:"🟢",lvl:3,cat:"interest",topic:"mc"},
+  {w:"armor",zh:"盔甲",ic:"🦺",lvl:3,cat:"interest",topic:"mc"},
+  {w:"furnace",zh:"熔炉",ic:"🔥",lvl:3,cat:"interest",topic:"mc"},
+  {w:"potion",zh:"药水",ic:"🧪",lvl:3,cat:"interest",topic:"mc"},
+  {w:"compass",zh:"指南针",ic:"🧭",lvl:3,cat:"interest",topic:"mc"},
+  {w:"lantern",zh:"灯笼",ic:"🏮",lvl:3,cat:"interest",topic:"mc"},
+  {w:"treasure",zh:"宝藏",ic:"👑",lvl:3,cat:"interest",topic:"mc"},
+  {w:"dolphin",zh:"海豚",ic:"🐬",lvl:3,cat:"interest",topic:"animal"},
+  {w:"penguin",zh:"企鹅",ic:"🐧",lvl:3,cat:"interest",topic:"animal"},
+  {w:"octopus",zh:"章鱼",ic:"🐙",lvl:3,cat:"interest",topic:"animal"},
+  {w:"parrot",zh:"鹦鹉",ic:"🦜",lvl:3,cat:"interest",topic:"animal"},
+  {w:"cheetah",zh:"猎豹",ic:"🐆",lvl:3,cat:"interest",topic:"animal"},
+  {w:"kangaroo",zh:"袋鼠",ic:"🦘",lvl:3,cat:"interest",topic:"animal"},
+  {w:"melody",zh:"旋律",ic:"🎼",lvl:3,cat:"interest",topic:"music"},
+  {w:"rhythm",zh:"节奏",ic:"🥁",lvl:3,cat:"interest",topic:"music"},
+  {w:"cactus",zh:"仙人掌",ic:"🌵",lvl:3,cat:"core",topic:"nature"},
+  {w:"jungle",zh:"丛林",ic:"🌴",lvl:3,cat:"core",topic:"nature"},
+  {w:"desert",zh:"沙漠",ic:"🏜️",lvl:3,cat:"core",topic:"nature"},
+  {w:"swamp",zh:"沼泽",ic:"🪷",lvl:3,cat:"core",topic:"nature"},
+  {w:"ocean",zh:"海洋",ic:"🌊",lvl:3,cat:"core",topic:"nature"},
+  {w:"volcano",zh:"火山",ic:"🌋",lvl:3,cat:"core",topic:"nature"},
+  {w:"glacier",zh:"冰川",ic:"🧊",lvl:3,cat:"core",topic:"nature"},
+  {w:"shadow",zh:"影子",ic:"👤",lvl:3,cat:"core",topic:"nature"},
+  {w:"echo",zh:"回声",ic:"🗣️",lvl:3,cat:"core",topic:"nature"},
+  {w:"whisper",zh:"低声说",ic:"🤫",lvl:3,cat:"core",topic:"action"},
+  {w:"vanish",zh:"消失",ic:"💨",lvl:3,cat:"core",topic:"action"},
+  {w:"survive",zh:"生存 / 活下来",ic:"⛺",lvl:3,cat:"core",topic:"action"},
+  {w:"explore",zh:"探索",ic:"🔭",lvl:3,cat:"core",topic:"action"},
+  {w:"escape",zh:"逃脱",ic:"🏃",lvl:3,cat:"core",topic:"action"},
+  {w:"defend",zh:"防御 / 保护",ic:"🛡️",lvl:3,cat:"core",topic:"action"},
+  {w:"attack",zh:"攻击",ic:"⚔️",lvl:3,cat:"core",topic:"action"},
+  {w:"gather",zh:"收集 / 聚集",ic:"🧺",lvl:3,cat:"core",topic:"action"},
+  {w:"repair",zh:"修理",ic:"🔧",lvl:3,cat:"core",topic:"action"},
+  {w:"trade",zh:"交易",ic:"🤝",lvl:3,cat:"core",topic:"action"},
+  {w:"freeze",zh:"结冰 / 冻住",ic:"🥶",lvl:3,cat:"core",topic:"action"},
+  {w:"melt",zh:"融化",ic:"🫠",lvl:3,cat:"core",topic:"action"},
+  {w:"glow",zh:"发光",ic:"🌟",lvl:3,cat:"core",topic:"action"},
+  {w:"float",zh:"漂浮",ic:"🎈",lvl:3,cat:"core",topic:"action"},
+  {w:"sink",zh:"下沉",ic:"⚓",lvl:3,cat:"core",topic:"action"},
+  {w:"ancient",zh:"古老的",ic:"🏛️",lvl:3,cat:"core",topic:"daily"},
+  {w:"rare",zh:"稀有的",ic:"💠",lvl:3,cat:"core",topic:"daily"},
+  {w:"clever",zh:"聪明的",ic:"🧠",lvl:3,cat:"core",topic:"daily"},
+  {w:"brave",zh:"勇敢的",ic:"🦁",lvl:3,cat:"core",topic:"daily"},
+  {w:"gentle",zh:"温柔的",ic:"🕊️",lvl:3,cat:"core",topic:"daily"},
+  {w:"dangerous",zh:"危险的",ic:"⚠️",lvl:3,cat:"core",topic:"daily"},
+  {w:"strange",zh:"奇怪的",ic:"❓",lvl:3,cat:"core",topic:"daily"},
+  {w:"suddenly",zh:"突然",ic:"⚡",lvl:3,cat:"core",topic:"daily"},
+  {w:"actually",zh:"其实 / 实际上",ic:"💬",lvl:3,cat:"core",topic:"daily"},
+  {w:"maybe",zh:"也许",ic:"🤔",lvl:3,cat:"core",topic:"daily"},
+
+  // ---------- LEVEL 4 (50 words) ----------
+  {w:"obsidian",zh:"黑曜石",ic:"🟪",lvl:4,cat:"interest",topic:"mc"},
+  {w:"portal",zh:"传送门",ic:"🌀",lvl:4,cat:"interest",topic:"mc"},
+  {w:"beacon",zh:"信标",ic:"🗼",lvl:4,cat:"interest",topic:"mc"},
+  {w:"anvil",zh:"铁砧",ic:"⚒️",lvl:4,cat:"interest",topic:"mc"},
+  {w:"villager",zh:"村民",ic:"🧑‍🌾",lvl:4,cat:"interest",topic:"mc"},
+  {w:"zombie",zh:"僵尸",ic:"🧟",lvl:4,cat:"interest",topic:"mc"},
+  {w:"dungeon",zh:"地牢",ic:"🗝️",lvl:4,cat:"interest",topic:"mc"},
+  {w:"fortress",zh:"要塞 / 堡垒",ic:"🏰",lvl:4,cat:"interest",topic:"mc"},
+  {w:"biome",zh:"生物群系",ic:"🌍",lvl:4,cat:"interest",topic:"mc"},
+  {w:"teleport",zh:"瞬移 / 传送",ic:"✨",lvl:4,cat:"interest",topic:"mc"},
+  {w:"enchant",zh:"附魔",ic:"🪄",lvl:4,cat:"interest",topic:"mc"},
+  {w:"respawn",zh:"重生",ic:"🔄",lvl:4,cat:"interest",topic:"mc"},
+  {w:"smelt",zh:"熔炼",ic:"🔥",lvl:4,cat:"interest",topic:"mc"},
+  {w:"summon",zh:"召唤",ic:"🎴",lvl:4,cat:"interest",topic:"mc"},
+  {w:"predator",zh:"捕食者",ic:"🦅",lvl:4,cat:"interest",topic:"animal"},
+  {w:"habitat",zh:"栖息地",ic:"🌿",lvl:4,cat:"interest",topic:"animal"},
+  {w:"migrate",zh:"迁徙",ic:"🦢",lvl:4,cat:"interest",topic:"animal"},
+  {w:"camouflage",zh:"伪装色 / 迷彩",ic:"🦎",lvl:4,cat:"interest",topic:"animal"},
+  {w:"symphony",zh:"交响乐",ic:"🎻",lvl:4,cat:"interest",topic:"music"},
+  {w:"orchestra",zh:"管弦乐团",ic:"🎺",lvl:4,cat:"interest",topic:"music"},
+  {w:"horizon",zh:"地平线",ic:"🌅",lvl:4,cat:"core",topic:"nature"},
+  {w:"avalanche",zh:"雪崩",ic:"🏔️",lvl:4,cat:"core",topic:"nature"},
+  {w:"tornado",zh:"龙卷风",ic:"🌪️",lvl:4,cat:"core",topic:"nature"},
+  {w:"gravity",zh:"重力",ic:"🍎",lvl:4,cat:"core",topic:"nature"},
+  {w:"magnet",zh:"磁铁",ic:"🧲",lvl:4,cat:"core",topic:"nature"},
+  {w:"crystal",zh:"水晶",ic:"🔮",lvl:4,cat:"core",topic:"nature"},
+  {w:"fossil",zh:"化石",ic:"🦴",lvl:4,cat:"core",topic:"nature"},
+  {w:"ambush",zh:"埋伏 / 伏击",ic:"🥷",lvl:4,cat:"core",topic:"action"},
+  {w:"disguise",zh:"伪装 / 装扮",ic:"🎭",lvl:4,cat:"core",topic:"action"},
+  {w:"harvest",zh:"收获",ic:"🌾",lvl:4,cat:"core",topic:"action"},
+  {w:"sprint",zh:"冲刺",ic:"💨",lvl:4,cat:"core",topic:"action"},
+  {w:"crouch",zh:"蹲下 / 潜行",ic:"🧎",lvl:4,cat:"core",topic:"action"},
+  {w:"sneak",zh:"偷偷溜过去",ic:"👣",lvl:4,cat:"core",topic:"action"},
+  {w:"upgrade",zh:"升级",ic:"⬆️",lvl:4,cat:"core",topic:"action"},
+  {w:"distract",zh:"分散注意力",ic:"🎯",lvl:4,cat:"core",topic:"action"},
+  {w:"trap",zh:"陷阱",ic:"🪤",lvl:4,cat:"core",topic:"action"},
+  {w:"fragile",zh:"易碎的",ic:"🫧",lvl:4,cat:"core",topic:"daily"},
+  {w:"hollow",zh:"空心的",ic:"🪵",lvl:4,cat:"core",topic:"daily"},
+  {w:"steep",zh:"陡峭的",ic:"🧗",lvl:4,cat:"core",topic:"nature"},
+  {w:"slippery",zh:"滑溜溜的",ic:"🧊",lvl:4,cat:"core",topic:"daily"},
+  {w:"invisible",zh:"隐形的",ic:"👻",lvl:4,cat:"core",topic:"daily"},
+  {w:"hostile",zh:"敌对的",ic:"😠",lvl:4,cat:"core",topic:"daily"},
+  {w:"peaceful",zh:"和平的 / 宁静的",ic:"🕊️",lvl:4,cat:"core",topic:"daily"},
+  {w:"legendary",zh:"传奇的",ic:"🏆",lvl:4,cat:"core",topic:"daily"},
+  {w:"fierce",zh:"凶猛的",ic:"🐯",lvl:4,cat:"core",topic:"daily"},
+  {w:"curious",zh:"好奇的",ic:"🧐",lvl:4,cat:"core",topic:"daily"},
+  {w:"cautious",zh:"谨慎的",ic:"👀",lvl:4,cat:"core",topic:"daily"},
+  {w:"exhausted",zh:"筋疲力尽的",ic:"😮‍💨",lvl:4,cat:"core",topic:"daily"},
+  {w:"mysterious",zh:"神秘的",ic:"🌌",lvl:4,cat:"core",topic:"daily"},
+  {w:"temporary",zh:"临时的",ic:"⏳",lvl:4,cat:"core",topic:"daily"},
+
+  // ---------- LEVEL 5 (46 words) ----------
+  {w:"strategy",zh:"策略 / 战术",ic:"♟️",lvl:5,cat:"core",topic:"daily"},
+  {w:"obstacle",zh:"障碍物",ic:"🚧",lvl:5,cat:"core",topic:"daily"},
+  {w:"labyrinth",zh:"迷宫",ic:"🌀",lvl:5,cat:"interest",topic:"mc"},
+  {w:"expedition",zh:"探险队 / 远征",ic:"🧭",lvl:5,cat:"interest",topic:"mc"},
+  {w:"sanctuary",zh:"庇护所 / 保护区",ic:"🏕️",lvl:5,cat:"interest",topic:"nature"},
+  {w:"civilization",zh:"文明",ic:"🏛️",lvl:5,cat:"core",topic:"daily"},
+  {w:"ecosystem",zh:"生态系统",ic:"🌱",lvl:5,cat:"interest",topic:"nature"},
+  {w:"nocturnal",zh:"夜行性的",ic:"🦇",lvl:5,cat:"interest",topic:"animal"},
+  {w:"venomous",zh:"有毒的（毒液）",ic:"🐍",lvl:5,cat:"interest",topic:"animal"},
+  {w:"amphibious",zh:"两栖的",ic:"🐸",lvl:5,cat:"interest",topic:"animal"},
+  {w:"instinct",zh:"本能",ic:"🐺",lvl:5,cat:"interest",topic:"animal"},
+  {w:"mimic",zh:"模仿",ic:"🦜",lvl:5,cat:"core",topic:"action"},
+  {w:"devour",zh:"吞食",ic:"🦈",lvl:5,cat:"core",topic:"action"},
+  {w:"illuminate",zh:"照亮",ic:"💡",lvl:5,cat:"core",topic:"action"},
+  {w:"shatter",zh:"粉碎",ic:"💥",lvl:5,cat:"core",topic:"action"},
+  {w:"levitate",zh:"悬浮",ic:"🪶",lvl:5,cat:"interest",topic:"mc"},
+  {w:"fortify",zh:"加固 / 筑防",ic:"🧱",lvl:5,cat:"interest",topic:"mc"},
+  {w:"sabotage",zh:"暗中破坏",ic:"💣",lvl:5,cat:"core",topic:"action"},
+  {w:"replenish",zh:"补充 / 补满",ic:"🔋",lvl:5,cat:"core",topic:"action"},
+  {w:"excavate",zh:"挖掘 / 发掘",ic:"⛏️",lvl:5,cat:"interest",topic:"mc"},
+  {w:"mechanism",zh:"机关 / 机械装置",ic:"⚙️",lvl:5,cat:"interest",topic:"mc"},
+  {w:"contraption",zh:"奇妙装置",ic:"🛠️",lvl:5,cat:"interest",topic:"mc"},
+  {w:"blueprint",zh:"蓝图 / 设计图",ic:"📐",lvl:5,cat:"core",topic:"daily"},
+  {w:"trajectory",zh:"轨迹 / 弹道",ic:"🏹",lvl:5,cat:"core",topic:"nature"},
+  {w:"harmony",zh:"和声 / 和谐",ic:"🎶",lvl:5,cat:"interest",topic:"music"},
+  {w:"tempo",zh:"拍速 / 节拍速度",ic:"⏱️",lvl:5,cat:"interest",topic:"music"},
+  {w:"acoustic",zh:"原声的 / 声学的",ic:"🎻",lvl:5,cat:"interest",topic:"music"},
+  {w:"resonance",zh:"共鸣",ic:"🔔",lvl:5,cat:"interest",topic:"music"},
+  {w:"colossal",zh:"极其庞大的",ic:"🦕",lvl:5,cat:"core",topic:"daily"},
+  {w:"miniature",zh:"微型的",ic:"🔍",lvl:5,cat:"core",topic:"daily"},
+  {w:"translucent",zh:"半透明的",ic:"🫧",lvl:5,cat:"core",topic:"nature"},
+  {w:"indestructible",zh:"坚不可摧的",ic:"🛡️",lvl:5,cat:"interest",topic:"mc"},
+  {w:"relentless",zh:"坚持不懈的",ic:"🔥",lvl:5,cat:"core",topic:"daily"},
+  {w:"suspicious",zh:"可疑的 / 怀疑的",ic:"🕵️",lvl:5,cat:"core",topic:"daily"},
+  {w:"triumphant",zh:"凯旋的 / 胜利的",ic:"🏅",lvl:5,cat:"core",topic:"daily"},
+  {w:"bizarre",zh:"离奇古怪的",ic:"👾",lvl:5,cat:"core",topic:"daily"},
+  {w:"chaotic",zh:"混乱的",ic:"🌪️",lvl:5,cat:"core",topic:"daily"},
+  {w:"ultimate",zh:"终极的",ic:"⭐",lvl:5,cat:"core",topic:"daily"},
+  {w:"permanent",zh:"永久的",ic:"♾️",lvl:5,cat:"core",topic:"daily"},
+  {w:"neutralize",zh:"中和 / 化解",ic:"🧪",lvl:5,cat:"core",topic:"action"},
+  {w:"ricochet",zh:"跳弹 / 反弹",ic:"↩️",lvl:5,cat:"core",topic:"action"},
+  {w:"endurance",zh:"耐力",ic:"🏃",lvl:5,cat:"core",topic:"daily"},
+  {w:"territory",zh:"领地",ic:"🚩",lvl:5,cat:"core",topic:"nature"},
+  {w:"illusion",zh:"幻觉 / 假象",ic:"🪞",lvl:5,cat:"core",topic:"daily"},
+  {w:"agile",zh:"敏捷的",ic:"🐆",lvl:5,cat:"core",topic:"animal"},
+  {w:"hibernate",zh:"冬眠",ic:"🐻",lvl:5,cat:"interest",topic:"animal"},
+
+  // ---------- LEVEL 6 (42 words) ----------
+  {w:"catastrophe",zh:"大灾难",ic:"☄️",lvl:6,cat:"core",topic:"nature"},
+  {w:"phenomenon",zh:"自然现象 / 奇观",ic:"🌌",lvl:6,cat:"core",topic:"nature"},
+  {w:"metamorphosis",zh:"蜕变 / 变态发育",ic:"🦋",lvl:6,cat:"interest",topic:"animal"},
+  {w:"bioluminescent",zh:"生物发光的",ic:"🪼",lvl:6,cat:"interest",topic:"animal"},
+  {w:"subterranean",zh:"地下的",ic:"🕳️",lvl:6,cat:"interest",topic:"mc"},
+  {w:"archipelago",zh:"群岛",ic:"🏝️",lvl:6,cat:"core",topic:"nature"},
+  {w:"equilibrium",zh:"平衡状态",ic:"⚖️",lvl:6,cat:"core",topic:"nature"},
+  {w:"momentum",zh:"动量 / 冲劲",ic:"🚀",lvl:6,cat:"core",topic:"nature"},
+  {w:"velocity",zh:"速度 / 速率",ic:"💨",lvl:6,cat:"core",topic:"nature"},
+  {w:"friction",zh:"摩擦力",ic:"🔥",lvl:6,cat:"core",topic:"nature"},
+  {w:"perimeter",zh:"周长 / 边界",ic:"📏",lvl:6,cat:"core",topic:"daily"},
+  {w:"altitude",zh:"海拔高度",ic:"🏔️",lvl:6,cat:"core",topic:"nature"},
+  {w:"silhouette",zh:"剪影 / 轮廓",ic:"👤",lvl:6,cat:"core",topic:"daily"},
+  {w:"formidable",zh:"令人敬畏的 / 强大的",ic:"🐉",lvl:6,cat:"core",topic:"daily"},
+  {w:"resilient",zh:"有韧性的",ic:"🌱",lvl:6,cat:"core",topic:"daily"},
+  {w:"elusive",zh:"难以捉摸的",ic:"🦊",lvl:6,cat:"core",topic:"animal"},
+  {w:"symbiotic",zh:"共生的",ic:"🐠",lvl:6,cat:"interest",topic:"animal"},
+  {w:"scavenger",zh:"食腐动物 / 拾荒者",ic:"🦅",lvl:6,cat:"interest",topic:"animal"},
+  {w:"maneuver",zh:"巧妙操控 / 机动",ic:"✈️",lvl:6,cat:"core",topic:"action"},
+  {w:"retaliate",zh:"反击",ic:"⚔️",lvl:6,cat:"core",topic:"action"},
+  {w:"decipher",zh:"破译",ic:"📜",lvl:6,cat:"core",topic:"action"},
+  {w:"improvise",zh:"即兴发挥",ic:"🎻",lvl:6,cat:"interest",topic:"music"},
+  {w:"synchronize",zh:"同步",ic:"🔄",lvl:6,cat:"core",topic:"action"},
+  {w:"amplify",zh:"放大 / 增强",ic:"📢",lvl:6,cat:"core",topic:"action"},
+  {w:"crescendo",zh:"渐强（音乐）",ic:"🎼",lvl:6,cat:"interest",topic:"music"},
+  {w:"staccato",zh:"断奏 / 跳音",ic:"🎵",lvl:6,cat:"interest",topic:"music"},
+  {w:"ingenuity",zh:"独创性 / 巧思",ic:"💡",lvl:6,cat:"core",topic:"daily"},
+  {w:"perseverance",zh:"毅力",ic:"⛰️",lvl:6,cat:"core",topic:"daily"},
+  {w:"anomaly",zh:"异常现象",ic:"🌀",lvl:6,cat:"core",topic:"daily"},
+  {w:"artifact",zh:"古代遗物",ic:"🏺",lvl:6,cat:"interest",topic:"mc"},
+  {w:"citadel",zh:"堡垒 / 卫城",ic:"🏰",lvl:6,cat:"interest",topic:"mc"},
+  {w:"monolith",zh:"巨石碑",ic:"🗿",lvl:6,cat:"interest",topic:"mc"},
+  {w:"vortex",zh:"漩涡",ic:"🌊",lvl:6,cat:"core",topic:"nature"},
+  {w:"ember",zh:"余烬 / 火星",ic:"🔥",lvl:6,cat:"interest",topic:"mc"},
+  {w:"chasm",zh:"深渊 / 峡谷裂缝",ic:"🕳️",lvl:6,cat:"interest",topic:"mc"},
+  {w:"pinnacle",zh:"顶峰",ic:"🏔️",lvl:6,cat:"core",topic:"nature"},
+  {w:"tundra",zh:"苔原 / 冻土带",ic:"❄️",lvl:6,cat:"core",topic:"nature"},
+  {w:"savanna",zh:"热带草原",ic:"🦒",lvl:6,cat:"interest",topic:"nature"},
+  {w:"canopy",zh:"树冠层",ic:"🌳",lvl:6,cat:"core",topic:"nature"},
+  {w:"camouflage_pro",zh:"隐藏行踪",ic:"🫥",lvl:6,cat:"core",topic:"action",display:"stealth"},
+  {w:"catalyst",zh:"催化剂",ic:"⚗️",lvl:6,cat:"core",topic:"nature"},
+  {w:"synthesis",zh:"合成 / 综合",ic:"🧬",lvl:6,cat:"core",topic:"daily"}
+].map(item => ({
+  ...item,
+  w: item.display || item.w,
+  id: (item.display || item.w).toLowerCase()
+}));
+
+const TIER_META = {
+  1: { name: "L1 启蒙核心", range: "0–350", width: 350 },
+  2: { name: "L2 小学高频", range: "350–700", width: 350 },
+  3: { name: "L3 进阶常用", range: "700–1200", width: 500 },
+  4: { name: "L4 冒险解说", range: "1200–1800", width: 600 },
+  5: { name: "L5 科普流利", range: "1800–2500", width: 700 },
+  6: { name: "L6 高阶探索", range: "2500–3500+", width: 1000 }
+};
+
+const TOPIC_LABEL = {
+  animal: "🐾 动物",
+  mc: "⛏️ 方块冒险",
+  action: "⚡ 动作",
+  nature: "🌿 自然",
+  daily: "🏠 日常",
+  music: "🎻 音乐彩蛋"
+};
+
+const STORAGE_KEY = "scott_block_atlas_v1";
+
+/* =========================================================
+   STATE & PERSISTENCE
+   ========================================================= */
+let store = loadStore();
+let audioCtx = null;
+let selectedVoice = null;
+let activeParentChannel = "listening";
+let activeParentWordTab = "miss";
+
+let session = null; // current active game session
+
+function loadStore() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return {
+        muted: false,
+        sessionLen: 25,
+        records: { listening: {}, reading: {} },
+        sessionsCompleted: 0,
+        ...parsed,
+        records: {
+          listening: (parsed.records && parsed.records.listening) || {},
+          reading: (parsed.records && parsed.records.reading) || {}
+        }
+      };
+    }
+  } catch (e) {}
+  return {
+    muted: false,
+    sessionLen: 25,
+    records: { listening: {}, reading: {} },
+    sessionsCompleted: 0
+  };
+}
+
+function saveStore() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+  } catch (e) {}
+}
+
+/* =========================================================
+   AUDIO (WEB SPEECH + RETRO CHIMES)
+   ========================================================= */
+function initVoices() {
+  if (!("speechSynthesis" in window)) return;
+  const pick = () => {
+    const voices = speechSynthesis.getVoices();
+    selectedVoice =
+      voices.find(v => /en[-_]US/i.test(v.lang) && /Samantha|Alex|Google US English|Natural|Zira|Jenny/i.test(v.name)) ||
+      voices.find(v => /en[-_]US/i.test(v.lang)) ||
+      voices.find(v => /^en/i.test(v.lang)) ||
+      null;
+  };
+  pick();
+  speechSynthesis.onvoiceschanged = pick;
+}
+initVoices();
+
+function speakWord(word, slow = false) {
+  if (!("speechSynthesis" in window)) {
+    showToast("当前浏览器不支持语音朗读");
+    return;
+  }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(word);
+  u.lang = "en-US";
+  if (selectedVoice) u.voice = selectedVoice;
+  u.rate = slow ? 0.68 : 0.92;
+  u.pitch = 1.02;
+
+  const orb = document.getElementById("btnPlayAudio");
+  if (orb) orb.classList.add("playing");
+  u.onend = () => { if (orb) orb.classList.remove("playing"); };
+  u.onerror = () => { if (orb) orb.classList.remove("playing"); };
+  speechSynthesis.speak(u);
+}
+
+function playTone(type) {
+  if (store.muted) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    if (type === "summon") {
+      // Pleasant Minecraft XP orb chime
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(587.33, now);
+      osc.frequency.setValueAtTime(880, now + 0.08);
+      osc.frequency.setValueAtTime(1174.66, now + 0.16);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+      osc.start(now);
+      osc.stop(now + 0.4);
+    } else if (type === "scan") {
+      // Sci-fi scanner sweep
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(420, now);
+      osc.frequency.exponentialRampToValueAtTime(920, now + 0.28);
+      gain.gain.setValueAtTime(0.11, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+      osc.start(now);
+      osc.stop(now + 0.36);
+    } else if (type === "nudge") {
+      // Soft wooden tap, never harsh
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(260, now);
+      osc.frequency.exponentialRampToValueAtTime(200, now + 0.12);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+      osc.start(now);
+      osc.stop(now + 0.16);
+    }
+  } catch (e) {}
+}
+
+/* =========================================================
+   ADAPTIVE ENGINE & SELECTION
+   ========================================================= */
+function startSession(channel) {
+  session = {
+    channel, // 'listening' | 'reading'
+    total: store.sessionLen || 25,
+    index: 0,
+    currentLevel: channel === "listening" ? 2 : 1,
+    maxLevelCap: 6,
+    streakOk: 0,
+    streakMiss: 0,
+    confidenceBoostNext: false,
+    usedIds: new Set(),
+    levelStats: { 1:{ok:0,miss:0}, 2:{ok:0,miss:0}, 3:{ok:0,miss:0}, 4:{ok:0,miss:0}, 5:{ok:0,miss:0}, 6:{ok:0,miss:0} },
+    currentWord: null,
+    currentOptions: [],
+    hadWrongAttempt: false,
+    resolved: false,
+    sessionUnlocked: []
+  };
+
+  showView("viewGame");
+  document.getElementById("gameModeLabel").textContent =
+    channel === "listening" ? "🎧 听音召唤" : "📜 铭文解码";
+  nextCard();
+}
+
+function pickNextWord() {
+  const recMap = store.records[session.channel];
+  let targetLvl = session.currentLevel;
+
+  // Warmup first 3 cards: friendly animal/mc words at L1-L2
+  let preferInterest = false;
+  if (session.index < 3) {
+    targetLvl = session.index === 0 ? 1 : (session.channel === "listening" ? 2 : 1);
+    preferInterest = true;
+  } else if (session.confidenceBoostNext) {
+    targetLvl = Math.max(1, session.currentLevel - 1);
+    preferInterest = true;
+    session.confidenceBoostNext = false;
+  } else {
+    targetLvl = Math.min(targetLvl, session.maxLevelCap);
+  }
+
+  // Try to pick unseen word at targetLvl, then adjacent levels, then any unused in session
+  const levelOrder = [targetLvl];
+  for (let d = 1; d <= 5; d++) {
+    if (targetLvl - d >= 1) levelOrder.push(targetLvl - d);
+    if (targetLvl + d <= session.maxLevelCap) levelOrder.push(targetLvl + d);
+  }
+
+  for (const lvl of levelOrder) {
+    const candidates = WORD_BANK.filter(x => x.lvl === lvl && !session.usedIds.has(x.id));
+    if (!candidates.length) continue;
+
+    // Prefer words never tested in this channel
+    let pool = candidates.filter(x => !recMap[x.id]);
+    if (!pool.length) pool = candidates;
+
+    if (preferInterest) {
+      const interestPool = pool.filter(x => x.cat === "interest");
+      if (interestPool.length) pool = interestPool;
+    } else if (session.index >= 3) {
+      // Keep a balanced mix of core (~60%) and interest (~40%)
+      const wantCore = Math.random() < 0.62;
+      const typed = pool.filter(x => (wantCore ? x.cat === "core" : x.cat === "interest"));
+      if (typed.length) pool = typed;
+    }
+
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+
+  // Fallback
+  const any = WORD_BANK.filter(x => !session.usedIds.has(x.id));
+  return any[Math.floor(Math.random() * any.length)] || WORD_BANK[0];
+}
+
+function buildOptions(target) {
+  const distractors = [];
+  const usedZh = new Set([target.zh]);
+
+  // Prefer same or +/-1 level so options feel natural
+  const near = WORD_BANK.filter(x => x.id !== target.id && Math.abs(x.lvl - target.lvl) <= 1);
+  shuffle(near);
+  for (const item of near) {
+    if (distractors.length >= 3) break;
+    if (!usedZh.has(item.zh)) {
+      usedZh.add(item.zh);
+      distractors.push(item);
+    }
+  }
+  const all = shuffle([target, ...distractors]);
+  return all;
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function nextCard() {
+  if (session.index >= session.total) {
+    finishSession();
+    return;
+  }
+
+  const word = pickNextWord();
+  session.usedIds.add(word.id);
+  session.currentWord = word;
+  session.currentOptions = buildOptions(word);
+  session.hadWrongAttempt = false;
+  session.resolved = false;
+
+  // Update header
+  document.getElementById("gameProgressText").textContent = `${session.index + 1} / ${session.total}`;
+  document.getElementById("gameProgressFill").style.width = `${(session.index / session.total) * 100}%`;
+
+  // Reset stage
+  const stage = document.getElementById("stageCard");
+  stage.classList.remove("scanning", "summon-gold", "summon-scan");
+  document.getElementById("stageTopicTag").textContent = TOPIC_LABEL[word.topic] || "⛏️ 方块卡";
+  document.getElementById("stageChannelTag").textContent =
+    session.channel === "listening" ? "🎧 声音信号" : "📜 方块铭文";
+  document.getElementById("revealArea").classList.add("hidden");
+  document.getElementById("feedbackLine").textContent = "";
+
+  const pListen = document.getElementById("promptListening");
+  const pRead = document.getElementById("promptReading");
+  if (session.channel === "listening") {
+    pListen.classList.remove("hidden");
+    pRead.classList.add("hidden");
+    setTimeout(() => speakWord(word.w, false), 180);
+  } else {
+    pListen.classList.add("hidden");
+    pRead.classList.remove("hidden");
+    document.getElementById("readingWordText").textContent = word.w;
+  }
+
+  // Render options
+  const grid = document.getElementById("optionsGrid");
+  grid.innerHTML = "";
+  session.currentOptions.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "opt-btn";
+    btn.innerHTML = `<span class="opt-emoji">${opt.ic}</span><span class="opt-text">${opt.zh}</span>`;
+    btn.addEventListener("click", () => handleOptionTap(opt, btn));
+    grid.appendChild(btn);
+  });
+
+  document.getElementById("btnScanner").classList.remove("hidden");
+  document.getElementById("btnNextCard").classList.add("hidden");
+}
+
+function handleOptionTap(opt, btn) {
+  if (session.resolved) return;
+  const target = session.currentWord;
+
+  if (opt.id === target.id) {
+    btn.classList.add("correct-hit");
+    const mastered = !session.hadWrongAttempt;
+    resolveCard(mastered ? "mastered" : "assisted");
+  } else {
+    session.hadWrongAttempt = true;
+    btn.classList.add("soft-miss");
+    btn.disabled = true;
+    playTone("nudge");
+    document.getElementById("feedbackLine").textContent =
+      "能量有点偏，再试一次，或者点下方「图鉴扫描仪」直接解锁吧！";
+  }
+}
+
+function handleScanner() {
+  if (session.resolved) return;
+  const stage = document.getElementById("stageCard");
+  stage.classList.add("scanning");
+  playTone("scan");
+  setTimeout(() => {
+    resolveCard("scanned");
+  }, 260);
+}
+
+function resolveCard(outcome) {
+  session.resolved = true;
+  const word = session.currentWord;
+  const isMastered = outcome === "mastered";
+
+  // Disable option buttons
+  document.querySelectorAll("#optionsGrid .opt-btn").forEach((b, i) => {
+    b.disabled = true;
+    if (session.currentOptions[i].id === word.id) b.classList.add("correct-hit");
+  });
+
+  // Update adaptive staircase
+  const st = session.levelStats[word.lvl];
+  if (isMastered) {
+    st.ok++;
+    session.streakOk++;
+    session.streakMiss = 0;
+    if (session.index >= 2 && session.streakOk >= 2) {
+      session.currentLevel = Math.min(session.maxLevelCap, session.currentLevel + 1);
+      session.streakOk = 0;
+    }
+    playTone("summon");
+  } else {
+    st.miss++;
+    session.streakMiss++;
+    session.streakOk = 0;
+
+    // Anti-frustration circuit breaker: 2 consecutive misses/scans -> drop level & confidence boost
+    if (session.streakMiss >= 2) {
+      const drop = session.currentLevel >= 5 ? 2 : 1;
+      session.currentLevel = Math.max(1, session.currentLevel - drop);
+      session.confidenceBoostNext = true;
+      session.streakMiss = 0;
+    }
+
+    // Soft ceiling cap: if >= 3 misses at this tier and accuracy < 35%, stop pushing higher
+    const totalAtLvl = st.ok + st.miss;
+    if (st.miss >= 3 && (st.ok / totalAtLvl) < 0.35 && word.lvl > 1) {
+      session.maxLevelCap = Math.min(session.maxLevelCap, word.lvl);
+      session.currentLevel = Math.max(1, word.lvl - 1);
+    }
+  }
+
+  // Persist record (cumulative across sessions)
+  const recMap = store.records[session.channel];
+  const prev = recMap[word.id];
+  recMap[word.id] = {
+    status: isMastered ? "mastered" : (prev && prev.status === "mastered" ? "mastered" : "scanned"),
+    firstMastered: prev ? prev.firstMastered : isMastered,
+    attempts: (prev ? prev.attempts : 0) + 1,
+    ts: Date.now()
+  };
+  saveStore();
+  session.sessionUnlocked.push({ word, status: isMastered ? "mastered" : "scanned" });
+
+  // Reveal card UI
+  document.getElementById("promptListening").classList.add("hidden");
+  document.getElementById("promptReading").classList.add("hidden");
+  const rev = document.getElementById("revealArea");
+  rev.classList.remove("hidden");
+
+  document.getElementById("revIcon").textContent = word.ic;
+  document.getElementById("revEn").textContent = word.w;
+  document.getElementById("revZh").textContent = word.zh;
+
+  const badge = document.getElementById("revBadge");
+  const stage = document.getElementById("stageCard");
+  if (isMastered) {
+    badge.className = "reveal-badge gold";
+    badge.textContent = "✨ 召唤成功！已收录为熟练炫卡";
+    stage.classList.add("summon-gold");
+  } else {
+    badge.className = "reveal-badge scan";
+    badge.textContent = "🔍 扫描发现新图鉴！已放入探索背包";
+    stage.classList.add("summon-scan");
+  }
+
+  document.getElementById("feedbackLine").textContent = "";
+  document.getElementById("btnScanner").classList.add("hidden");
+  const nextBtn = document.getElementById("btnNextCard");
+  nextBtn.classList.remove("hidden");
+  nextBtn.textContent = (session.index + 1 >= session.total) ? "回到营地看战利品 🏆" : "下一张方块卡 ➔";
+
+  // Reinforce pronunciation on reveal for reading mode or scanned listening words
+  if (session.channel === "reading" || outcome === "scanned") {
+    setTimeout(() => speakWord(word.w, false), 150);
+  }
+
+  session.index++;
+}
+
+function finishSession() {
+  store.sessionsCompleted = (store.sessionsCompleted || 0) + 1;
+  saveStore();
+  document.getElementById("gameProgressFill").style.width = "100%";
+  openCamp(true);
+}
+
+/* =========================================================
+   CAMP / COLLECTION GALLERY
+   ========================================================= */
+let currentCampFilter = "all";
+
+function getAllUnlockedCards() {
+  const merged = new Map();
+  ["listening", "reading"].forEach(ch => {
+    const rec = store.records[ch];
+    Object.keys(rec).forEach(id => {
+      const w = WORD_BANK.find(x => x.id === id);
+      if (!w) return;
+      const existing = merged.get(id);
+      const st = rec[id].status;
+      if (!existing || st === "mastered") {
+        merged.set(id, { word: w, status: st, ts: rec[id].ts });
+      }
+    });
+  });
+  return Array.from(merged.values()).sort((a, b) => b.ts - a.ts);
+}
+
+function openCamp(fromSessionEnd = false) {
+  showView("viewCamp");
+  const cards = getAllUnlockedCards();
+
+  if (fromSessionEnd && session) {
+    const count = session.sessionUnlocked.length;
+    document.getElementById("campHeroEmoji").textContent = "🏆";
+    document.getElementById("campHeroTitle").textContent = `探险完成！本次收获 ${count} 张方块炫卡`;
+    document.getElementById("campHeroSub").textContent =
+      `你的营地现在一共有 ${cards.length} 张炫卡啦！点击卡片可以重听发音。`;
+  } else {
+    document.getElementById("campHeroEmoji").textContent = "🎒";
+    document.getElementById("campHeroTitle").textContent = "派派的方块炫卡册";
+    document.getElementById("campHeroSub").textContent =
+      cards.length
+        ? `已收集 ${cards.length} 张方块炫卡，点击任意卡片重听英文发音！`
+        : "还没有收集到卡片，快去选一个频道开始第一次探险吧！";
+  }
+
+  renderCampGallery();
+}
+
+function renderCampGallery() {
+  const gallery = document.getElementById("cardGallery");
+  const cards = getAllUnlockedCards().filter(item => {
+    if (currentCampFilter === "all") return true;
+    if (currentCampFilter === "mastered") return item.status === "mastered";
+    if (currentCampFilter === "scanned") return item.status === "scanned";
+    return item.word.topic === currentCampFilter;
+  });
+
+  if (!cards.length) {
+    gallery.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:30px;color:var(--text-sub);font-size:14px;">这个分类下暂时还没有卡片，再去探险收集吧！</div>`;
+    return;
+  }
+
+  gallery.innerHTML = "";
+  cards.forEach(({ word, status }) => {
+    const el = document.createElement("div");
+    el.className = `collect-card ${status}`;
+    el.innerHTML = `
+      <div class="c-badge">${status === "mastered" ? "✨ 熟练卡" : "🔍 探索卡"}</div>
+      <div class="c-icon">${word.ic}</div>
+      <div class="c-en">${word.w}</div>
+      <div class="c-zh">${word.zh}</div>
+    `;
+    el.addEventListener("click", () => speakWord(word.w, false));
+    gallery.appendChild(el);
+  });
+}
+
+/* =========================================================
+   PARENT VOCABULARY ESTIMATION & DASHBOARD
+   ========================================================= */
+function computeChannelStats(channel) {
+  const rec = store.records[channel];
+  const entries = Object.keys(rec).map(id => {
+    const word = WORD_BANK.find(w => w.id === id);
+    return word ? { word, rec: rec[id] } : null;
+  }).filter(Boolean);
+
+  const totalTested = entries.length;
+  const tiers = {};
+  for (let l = 1; l <= 6; l++) {
+    const items = entries.filter(e => e.word.lvl === l);
+    const ok = items.filter(e => e.rec.status === "mastered").length;
+    tiers[l] = { tested: items.length, ok, rate: items.length ? ok / items.length : null };
+  }
+
+  // Infer rates for untested tiers conservatively
+  let highestStrongTier = 0;
+  for (let l = 1; l <= 6; l++) {
+    if (tiers[l].tested > 0 && tiers[l].rate >= 0.5) highestStrongTier = l;
+  }
+
+  let estTotal = 0;
+  for (let l = 1; l <= 6; l++) {
+    let r = tiers[l].rate;
+    if (r === null) {
+      if (l < highestStrongTier) {
+        // Lower untested tier below a mastered tier: estimate high
+        r = 0.88;
+      } else {
+        r = 0;
+      }
+    }
+    estTotal += TIER_META[l].width * r;
+  }
+
+  // Margin shrinks as unique tested count increases
+  let marginPct = 0.25;
+  let confLabel = "初探（建议再玩 1–2 局提升精度）";
+  if (totalTested >= 70) {
+    marginPct = 0.11;
+    confLabel = "高置信度（样本充足）";
+  } else if (totalTested >= 35) {
+    marginPct = 0.17;
+    confLabel = "较稳（再玩 1 局更精准）";
+  }
+
+  const low = Math.max(0, Math.round((estTotal * (1 - marginPct)) / 50) * 50);
+  const high = Math.max(low + 100, Math.round((estTotal * (1 + marginPct)) / 50) * 50);
+
+  // Core vs Interest breakdown
+  const coreItems = entries.filter(e => e.word.cat === "core");
+  const intItems = entries.filter(e => e.word.cat === "interest");
+  const coreRate = coreItems.length ? coreItems.filter(e => e.rec.status === "mastered").length / coreItems.length : 0;
+  const intRate = intItems.length ? intItems.filter(e => e.rec.status === "mastered").length / intItems.length : 0;
+
+  // Topics
+  const topics = {};
+  Object.keys(TOPIC_LABEL).forEach(t => {
+    const items = entries.filter(e => e.word.topic === t);
+    const ok = items.filter(e => e.rec.status === "mastered").length;
+    topics[t] = { tested: items.length, ok, rate: items.length ? ok / items.length : 0 };
+  });
+
+  return {
+    totalTested,
+    estTotal: Math.round(estTotal),
+    low,
+    high,
+    confLabel,
+    tiers,
+    core: { tested: coreItems.length, ok: coreItems.filter(e => e.rec.status === "mastered").length, rate: coreRate },
+    interest: { tested: intItems.length, ok: intItems.filter(e => e.rec.status === "mastered").length, rate: intRate },
+    topics,
+    masteredWords: entries.filter(e => e.rec.status === "mastered").map(e => e.word),
+    missedWords: entries.filter(e => e.rec.status !== "mastered").map(e => e.word)
+  };
+}
+
+function renderParentDashboard() {
+  const ls = computeChannelStats("listening");
+  const rs = computeChannelStats("reading");
+
+  document.getElementById("pListenRange").textContent =
+    ls.totalTested >= 5 ? `${ls.low} – ${ls.high} 词` : "待采样";
+  document.getElementById("pListenMeta").textContent =
+    ls.totalTested >= 5
+      ? `累计独立采样 ${ls.totalTested} 词 · ${ls.confLabel}`
+      : `已测 ${ls.totalTested} 词（至少玩 5 词后生成估算）`;
+
+  document.getElementById("pReadRange").textContent =
+    rs.totalTested >= 5 ? `${rs.low} – ${rs.high} 词` : "待采样";
+  document.getElementById("pReadMeta").textContent =
+    rs.totalTested >= 5
+      ? `累计独立采样 ${rs.totalTested} 词 · ${rs.confLabel}`
+      : `已测 ${rs.totalTested} 词（至少玩 5 词后生成估算）`;
+
+  const cur = activeParentChannel === "listening" ? ls : rs;
+
+  // Core vs Interest
+  const ciEl = document.getElementById("pCoreVsInterest");
+  ciEl.innerHTML = [
+    { label: "通用核心词", data: cur.core },
+    { label: "MC/动物/音乐词", data: cur.interest }
+  ].map(row => {
+    const pct = row.data.tested ? Math.round(row.data.rate * 100) : 0;
+    return `
+      <div class="bar-row">
+        <span>${row.label}</span>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        <span style="text-align:right;color:var(--text-sub);">${row.data.ok}/${row.data.tested} (${pct}%)</span>
+      </div>`;
+  }).join("");
+
+  // Tier bars
+  const tierEl = document.getElementById("pTierBars");
+  tierEl.innerHTML = [1,2,3,4,5,6].map(l => {
+    const t = cur.tiers[l];
+    const pct = t.tested ? Math.round(t.rate * 100) : 0;
+    return `
+      <div class="bar-row">
+        <span>${TIER_META[l].name}</span>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        <span style="text-align:right;color:var(--text-sub);">${t.tested ? `${t.ok}/${t.tested} (${pct}%)` : "未触及"}</span>
+      </div>`;
+  }).join("");
+
+  // Topic bars
+  const topicEl = document.getElementById("pTopicBars");
+  topicEl.innerHTML = Object.keys(TOPIC_LABEL).map(k => {
+    const t = cur.topics[k];
+    const pct = t.tested ? Math.round(t.rate * 100) : 0;
+    return `
+      <div class="bar-row">
+        <span>${TOPIC_LABEL[k]}</span>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        <span style="text-align:right;color:var(--text-sub);">${t.tested ? `${t.ok}/${t.tested} (${pct}%)` : "0/0"}</span>
+      </div>`;
+  }).join("");
+
+  // Word chips
+  const chipsEl = document.getElementById("pWordChips");
+  const list = activeParentWordTab === "miss" ? cur.missedWords : cur.masteredWords;
+  if (!list.length) {
+    chipsEl.innerHTML = `<span style="font-size:12px;color:var(--text-sub);">暂无记录</span>`;
+  } else {
+    chipsEl.innerHTML = list.map(w =>
+      `<span class="w-chip ${activeParentWordTab === "miss" ? "miss" : "ok"}">L${w.lvl} ${w.w} · ${w.zh}</span>`
+    ).join("");
+  }
+
+  document.getElementById("selSessionLen").value = String(store.sessionLen || 25);
+}
+
+function buildMarkdownReport() {
+  const ls = computeChannelStats("listening");
+  const rs = computeChannelStats("reading");
+  const today = new Date().toISOString().slice(0, 10);
+
+  const fmtTier = (stats) => [1,2,3,4,5,6].map(l => {
+    const t = stats.tiers[l];
+    return `- ${TIER_META[l].name}（${TIER_META[l].range}）：${t.tested ? `${t.ok}/${t.tested} (${Math.round(t.rate*100)}%)` : "未触及"}`;
+  }).join("\n");
+
+  return `# 派派英语词汇探索记录（${today}）
+
+## 总体估算
+- **听力词汇量（听音召唤）**：${ls.totalTested >= 5 ? `${ls.low}–${ls.high} 词` : "样本不足"}（累计独立采样 ${ls.totalTested} 词，${ls.confLabel}）
+- **认读词汇量（铭文解码）**：${rs.totalTested >= 5 ? `${rs.low}–${rs.high} 词` : "样本不足"}（累计独立采样 ${rs.totalTested} 词，${rs.confLabel}）
+
+## 通用词 vs. 兴趣拓展词
+- 听力：通用核心词 ${ls.core.ok}/${ls.core.tested}（${ls.core.tested ? Math.round(ls.core.rate*100) : 0}%） ｜ 兴趣词 ${ls.interest.ok}/${ls.interest.tested}（${ls.interest.tested ? Math.round(ls.interest.rate*100) : 0}%）
+- 认读：通用核心词 ${rs.core.ok}/${rs.core.tested}（${rs.core.tested ? Math.round(rs.core.rate*100) : 0}%） ｜ 兴趣词 ${rs.interest.ok}/${rs.interest.tested}（${rs.interest.tested ? Math.round(rs.interest.rate*100) : 0}%）
+
+## 听力梯度分布
+${fmtTier(ls)}
+
+## 认读梯度分布
+${fmtTier(rs)}
+
+## 听力待巩固词（扫描解锁）
+${ls.missedWords.map(w => `\`${w.w}\`(${w.zh})`).join("、") || "无"}
+
+## 认读待巩固词（扫描解锁）
+${rs.missedWords.map(w => `\`${w.w}\`(${w.zh})`).join("、") || "无"}
+`;
+}
+
+/* =========================================================
+   UI NAVIGATION & EVENTS
+   ========================================================= */
+function showView(id) {
+  ["viewHome", "viewGame", "viewCamp", "viewParent"].forEach(v => {
+    document.getElementById(v).classList.toggle("hidden", v !== id);
+  });
+  if (id === "viewHome") refreshHomeStats();
+}
+
+function refreshHomeStats() {
+  const all = getAllUnlockedCards();
+  const mastered = all.filter(x => x.status === "mastered").length;
+  const scanned = all.filter(x => x.status === "scanned").length;
+  document.getElementById("homeTotalCards").textContent = all.length;
+  document.getElementById("homeMasteredCards").textContent = mastered;
+  document.getElementById("homeScannedCards").textContent = scanned;
+
+  const lCount = Object.keys(store.records.listening).length;
+  const rCount = Object.keys(store.records.reading).length;
+  document.getElementById("pillListenStats").textContent =
+    lCount ? `已探索 ${lCount} 张 · 自动抽新词` : "已探索 0 张 · 推荐先玩";
+  document.getElementById("pillReadStats").textContent =
+    rCount ? `已探索 ${rCount} 张 · 自动抽新词` : "已探索 0 张 · 视觉探险";
+
+  document.getElementById("btnMute").textContent = store.muted ? "🔇 静音" : "🔊 音效开";
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.remove("hidden");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.add("hidden"), 2200);
+}
+
+// Home actions
+document.getElementById("startListening").addEventListener("click", () => startSession("listening"));
+document.getElementById("startReading").addEventListener("click", () => startSession("reading"));
+document.getElementById("btnOpenCampFromHome").addEventListener("click", () => openCamp(false));
+document.getElementById("btnCampNav").addEventListener("click", () => openCamp(false));
+document.getElementById("btnBackHome").addEventListener("click", () => showView("viewHome"));
+document.getElementById("btnPlayAgain").addEventListener("click", () => {
+  startSession(session ? session.channel : "listening");
+});
+
+// Sound mute
+document.getElementById("btnMute").addEventListener("click", () => {
+  store.muted = !store.muted;
+  saveStore();
+  refreshHomeStats();
+});
+
+// Game controls
+document.getElementById("btnExitGame").addEventListener("click", () => {
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  showView("viewHome");
+});
+document.getElementById("btnPlayAudio").addEventListener("click", () => {
+  if (session && session.currentWord) speakWord(session.currentWord.w, false);
+});
+document.getElementById("btnReplayNormal").addEventListener("click", () => {
+  if (session && session.currentWord) speakWord(session.currentWord.w, false);
+});
+document.getElementById("btnReplaySlow").addEventListener("click", () => {
+  if (session && session.currentWord) speakWord(session.currentWord.w, true);
+});
+document.getElementById("btnRevealSpeak").addEventListener("click", () => {
+  if (session && session.currentWord) speakWord(session.currentWord.w, false);
+});
+document.getElementById("btnScanner").addEventListener("click", handleScanner);
+document.getElementById("btnNextCard").addEventListener("click", nextCard);
+
+// Camp filters
+document.querySelectorAll("#campFilters .filter-chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#campFilters .filter-chip").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentCampFilter = btn.dataset.filter;
+    renderCampGallery();
+  });
+});
+
+// Parent gate
+let gateAnswer = 56;
+document.getElementById("btnParentEntry").addEventListener("click", () => {
+  const a = 6 + Math.floor(Math.random() * 4);
+  const b = 7 + Math.floor(Math.random() * 3);
+  gateAnswer = a * b;
+  document.getElementById("gateQuestion").textContent = `${a} × ${b} = ?`;
+  document.getElementById("gateInput").value = "";
+  document.getElementById("parentGateModal").classList.remove("hidden");
+  setTimeout(() => document.getElementById("gateInput").focus(), 60);
+});
+
+document.getElementById("btnGateCancel").addEventListener("click", () => {
+  document.getElementById("parentGateModal").classList.add("hidden");
+});
+
+function verifyGate() {
+  const val = parseInt(document.getElementById("gateInput").value, 10);
+  if (val === gateAnswer) {
+    document.getElementById("parentGateModal").classList.add("hidden");
+    renderParentDashboard();
+    showView("viewParent");
+  } else {
+    showToast("答案不对，请再试一次");
+  }
+}
+document.getElementById("btnGateOk").addEventListener("click", verifyGate);
+document.getElementById("gateInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") verifyGate();
+});
+
+document.getElementById("btnCloseParent").addEventListener("click", () => showView("viewHome"));
+
+document.querySelectorAll("#parentChannelSwitch .filter-chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#parentChannelSwitch .filter-chip").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeParentChannel = btn.dataset.pchan;
+    renderParentDashboard();
+  });
+});
+
+document.getElementById("tabWordsMiss").addEventListener("click", () => {
+  activeParentWordTab = "miss";
+  document.getElementById("tabWordsMiss").classList.add("active");
+  document.getElementById("tabWordsOk").classList.remove("active");
+  renderParentDashboard();
+});
+
+document.getElementById("tabWordsOk").addEventListener("click", () => {
+  activeParentWordTab = "ok";
+  document.getElementById("tabWordsOk").classList.add("active");
+  document.getElementById("tabWordsMiss").classList.remove("active");
+  renderParentDashboard();
+});
+
+document.getElementById("selSessionLen").addEventListener("change", e => {
+  store.sessionLen = parseInt(e.target.value, 10) || 25;
+  saveStore();
+  showToast(`已设为每局 ${store.sessionLen} 张卡`);
+});
+
+document.getElementById("btnExportMd").addEventListener("click", async () => {
+  const md = buildMarkdownReport();
+  try {
+    await navigator.clipboard.writeText(md);
+    showToast("已复制 Markdown 报告到剪贴板！");
+  } catch (e) {
+    const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `scott-vocab-report-${new Date().toISOString().slice(0,10)}.md`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("已下载 Markdown 报告！");
+  }
+});
+
+document.getElementById("btnResetAll").addEventListener("click", () => {
+  if (confirm("确定要清空派派的所有探险记录和炫卡册吗？此操作不可恢复。")) {
+    store = { muted: store.muted, sessionLen: store.sessionLen, records: { listening: {}, reading: {} }, sessionsCompleted: 0 };
+    saveStore();
+    renderParentDashboard();
+    showToast("记录已清空");
+  }
+});
+
+// Init
+refreshHomeStats();
+</script>
+</body>
+</html>
